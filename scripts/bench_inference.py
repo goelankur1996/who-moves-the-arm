@@ -17,7 +17,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run_trials import Policy  # noqa: E402
+from run_trials import LocalPolicy as Policy  # noqa: E402
 
 from lerobot.policies.utils import prepare_observation_for_inference  # noqa: E402
 

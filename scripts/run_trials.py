@@ -1,13 +1,16 @@
 """Run and score trials of the learned arms (B, C, C-ACT) on the robot.
 
     python scripts/run_trials.py --arms B --checkpoint 20000 --smoke           # B on the 5 smoke layouts
-    python scripts/run_trials.py --arms B,C,C-ACT --checkpoint 20000 --eval    # scored trials
-    python scripts/run_trials.py --arms B --checkpoint 20000 --layouts S-01    # one layout
+    python scripts/run_trials.py --arms B,C,C-ACT --checkpoint B=20000,C=20000,C-ACT=30000 --eval
+    python scripts/run_trials.py --arms B --checkpoint 20000 --layouts S-01 --server 13.x.x.x
+                                       # model computed on a GPU machine running scripts/policy_server.py
 
 Per trial, in one window:
   PLACE   live scene with the layout's ghost. Pieces on their outlines, containers on their dots,
           arm at rest.   space: start   a: ghost blend   s: skip this trial   q: quit
-  RUN     the policy drives the arm at 30 Hz for at most 120 s. For C and C-ACT, one Claude call
+  RUN     the policy drives the arm at 30 Hz for at most 120 s. The next chunk of actions is
+          computed in the background while the current one plays (see Policy), so the arm does
+          not stop for inference; any stall is logged per trial. For C and C-ACT, one Claude call
           on the first scene frame gives the marks (arm_c.marks, as in training) and the rings are
           drawn on every scene frame before the policy sees it; the 120 s include that call.
           e: end now (done, or clearly stuck)   x: void (setup problem; the trial is run again)
@@ -30,6 +33,7 @@ import statistics
 import sys
 import threading
 import time
+import multiprocessing as mp
 from pathlib import Path
 
 import cv2
@@ -55,6 +59,7 @@ from lerobot.utils.robot_utils import precise_sleep  # noqa: E402
 
 FPS = 30
 LIMIT_S = 120.0
+REPLAN_AT = 30  # ask for the next chunk, in the background, when this many queued actions (1 s) are left
 RESULTS = REPO / "results" / "trials.csv"
 RUNS = REPO / "runs"
 SMOLVLA_RENAME = {"observation.images.scene": "observation.images.camera1",
@@ -86,10 +91,11 @@ REASONS = {
         ("rim", "Dropped on the rim", "or bounced out"), FROZE, TIMEOUT, OTHER],
 }
 FAILED_STEP = {0: "reach", 1: "grasp", 2: "transport", 3: "release"}
-FIELDS = ["trial_id", "kind", "arm", "checkpoint", "layout_id", "condition", "instruction", "void",
+FIELDS = ["trial_id", "kind", "arm", "checkpoint", "model_on", "layout_id", "condition", "instruction", "void",
           "success", "progress", "reason", "failed_step", "note", "duration_s", "ended_by",
           "marks_grasp", "marks_release", "marks_attempts", "marks_latency_s",
-          "infer_ms_median", "infer_ms_max", "late_ticks", "ticks", "started_at"]
+          "infer_ms_median", "infer_ms_max", "chunks", "skipped_median", "stall_ticks", "stall_ms_total",
+          "late_ticks", "ticks", "started_at"]
 
 # ---------------------------------------------------------------- look
 W_LIVE, W_PANEL, H = 640, 420, 480
@@ -107,7 +113,12 @@ class Window:
     def __init__(self, scale):
         self.name, self.scale, self.click, self.boxes = "trials", scale, None, []
         cv2.namedWindow(self.name)
+        try:  # macOS often opens OpenCV windows behind the Terminal
+            cv2.setWindowProperty(self.name, cv2.WND_PROP_TOPMOST, 1)
+        except cv2.error:
+            pass
         cv2.setMouseCallback(self.name, self._mouse)
+        print("the 'trials' window is open; if you can't see it, Cmd-Tab to Python. Quit with q there, not Ctrl-C")
 
     def _mouse(self, event, x, y, *_):
         if event == cv2.EVENT_LBUTTONUP:
@@ -165,9 +176,7 @@ PROGRESS_OPTS = PROGRESS
 def connect_robot(args):
     cams = {"scene": OpenCVCameraConfig(index_or_path=args.scene_cam, fps=FPS, width=640, height=480, fourcc="MJPG"),
             "wrist": OpenCVCameraConfig(index_or_path=args.wrist_cam, fps=FPS, width=640, height=480, fourcc="MJPG")}
-    robot = SO101Follower(SO101FollowerConfig(port=args.follower_port, id="follower", cameras=cams))
-    robot.connect()
-    return robot
+    return SO101Follower(SO101FollowerConfig(port=args.follower_port, id="follower", cameras=cams))
 
 
 def observe(robot):
@@ -201,7 +210,9 @@ def return_to(robot, start):
     drive(robot, start)
 
 
-class Policy:
+class LocalPolicy:
+    """The trained policy and its processors, loaded in the current process."""
+
     def __init__(self, arm, step, device):
         from huggingface_hub import snapshot_download
         self.arm, self.cfg, self.step = arm, ARMS[arm], step
@@ -219,37 +230,180 @@ class Policy:
                                     "rename_observations_processor": {"rename_map": self.cfg["rename"]}})
         self.device = torch.device(device)
         self.n_steps = int(pcfg.n_action_steps)
-        self.queue = []
         print(f"loaded {arm}: {self.cfg['repo']} {sub} ({pcfg.type}) on {device}")
 
     def reset(self):
         self.policy.reset()
         self.pre.reset()
         self.post.reset()
-        self.queue = []
 
-    def needs_chunk(self):
-        return not self.queue
-
-    def act(self, frame, task, features, robot_type):
-        """The next action. A new chunk (n_action_steps actions, as select_action would queue them)
-        is computed only when the previous one is used up, so the camera frames are prepared for
-        the model only on those ticks; every other tick just takes the next queued action."""
-        if not self.queue:
-            with torch.inference_mode():
-                obs = prepare_observation_for_inference(dict(frame), self.device, task, robot_type)
-                chunk = self.policy.predict_action_chunk(self.pre(obs))[:, : self.n_steps]
-                acts = self.post(chunk).float().cpu()[0]
-            self.queue = [make_robot_action(a, features) for a in acts]
-        return {k: float(v) for k, v in self.queue.pop(0).items()}
-
-    def warm_up(self, frame, task, features, robot_type):
-        """One full call before any trial: the first call on the Mac's GPU is several times slower."""
+    def infer(self, frame, task, features, robot_type):
         t = time.perf_counter()
+        with torch.inference_mode():
+            obs = prepare_observation_for_inference(dict(frame), self.device, task, robot_type)
+            chunk = self.policy.predict_action_chunk(self.pre(obs))[:, : self.n_steps]
+            acts = self.post(chunk).float().cpu()[0]
+        acts = [{k: float(v) for k, v in make_robot_action(a, features).items()} for a in acts]
+        return acts, (time.perf_counter() - t) * 1000
+
+
+SERVER_PORT = 8765
+JPEG_QUALITY = 95  # camera frames sent to a remote model server are JPEG-compressed at this quality
+
+
+def server_key():
+    """Shared secret for the model server (both ends): $WMTA_KEY or ~/.config/who-moves-the-arm/server_key."""
+    key = os.environ.get("WMTA_KEY")
+    path = Path.home() / ".config" / "who-moves-the-arm" / "server_key"
+    if not key and path.exists():
+        key = path.read_text().strip()
+    assert key, "set WMTA_KEY or write the key to ~/.config/who-moves-the-arm/server_key"
+    return key.encode()
+
+
+def pack_frame(frame):
+    """JPEG-compress the camera images of a frame for the network; the rest is unchanged."""
+    out = {}
+    for k, v in frame.items():
+        if k.startswith("observation.images"):
+            ok, buf = cv2.imencode(".jpg", cv2.cvtColor(v, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])
+            out[k] = ("jpg", buf.tobytes())
+        else:
+            out[k] = v
+    return out
+
+
+def unpack_frame(frame):
+    out = {}
+    for k, v in frame.items():
+        if isinstance(v, tuple) and v and v[0] == "jpg":
+            out[k] = cv2.cvtColor(cv2.imdecode(np.frombuffer(v[1], np.uint8), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+        else:
+            out[k] = v
+    return out
+
+
+def parse_checkpoints(text, arms):
+    """'20000' (every arm) or 'B=20000,C=20000,C-ACT=30000' -> {arm: step}."""
+    if "=" not in text:
+        return {a: int(text) for a in arms}
+    steps = {k.strip(): int(v) for k, v in (p.split("=") for p in text.split(","))}
+    missing = [a for a in arms if a not in steps]
+    assert not missing, f"no checkpoint given for {missing}"
+    return steps
+
+
+def _policy_worker(arm, step, device, features, conn):
+    """Runs in its own process, so the model never waits for the control loop's Python code."""
+    pol = LocalPolicy(arm, step, device)
+    conn.send(("ready", None))
+    while True:
+        msg = conn.recv()
+        if msg[0] == "infer":
+            conn.send(("acts", pol.infer(msg[1], msg[2], features, msg[3])))
+        elif msg[0] == "reset":
+            pol.reset()
+            conn.send(("ok", None))
+        else:
+            break
+
+
+class Policy:
+    """Control-loop side of one policy; the model itself runs in a worker process.
+
+    The first chunk of a trial is computed before the arm moves. After that, when REPLAN_AT
+    actions are left, the next chunk is requested with the current frame and computed while the
+    arm keeps playing the queue; when it arrives, the actions it planned for the ticks that passed
+    meanwhile are skipped and the rest replace the queue. If the queue runs dry first, the arm
+    holds and the stall is logged (as in LeRobot's async inference)."""
+
+    def __init__(self, arm, step, device, features, server=None):
+        self.arm, self.cfg, self.step, self.remote = arm, ARMS[arm], step, server is not None
+        if self.remote:  # the model runs on a GPU machine (scripts/policy_server.py)
+            from multiprocessing.connection import Client
+            host, _, port = server.partition(":")
+            self.conn, self.proc = Client((host, int(port or SERVER_PORT)), authkey=server_key()), None
+            self.conn.send(("hello", arm, step, features))
+            kind, info = self.conn.recv()
+            assert kind == "ready", f"model server: {info}"
+            print(f"connected to the model server for {arm} (checkpoint {step}): {info}")
+        else:
+            ctx = mp.get_context("spawn")
+            self.conn, child = ctx.Pipe()
+            self.proc = ctx.Process(target=_policy_worker, args=(arm, step, device, features, child), daemon=True)
+            self.proc.start()
+            self.conn.recv()  # wait until the model is loaded
+        self.pending, self.sent_at = False, 0.0
+        self.queue, self.tick, self.launch_tick, self.chunks = [], 0, 0, []
+
+    def _call(self, *msg):
+        self.conn.send(msg)
+        return self.conn.recv()[1]
+
+    def reset(self):
+        self.finish()
+        self._call("reset")
+        self.queue, self.tick, self.launch_tick, self.chunks = [], 0, 0, []
+
+    def wants_frame(self):
+        return not self.chunks or (not self.pending and len(self.queue) <= REPLAN_AT)
+
+    def give_frame(self, frame, task, robot_type):
+        if self.remote:
+            frame = pack_frame(frame)
+        if not self.chunks:  # first chunk of the trial: computed now, before the arm moves
+            t = time.perf_counter()
+            self.queue, ms = self._call("infer", frame, task, robot_type)
+            self.chunks.append({"launch": 0, "arrive": 0, "ms": round(ms, 1), "skipped": 0, "stall_ms": 0.0,
+                                "round_trip_ms": round((time.perf_counter() - t) * 1000, 1)})
+        else:
+            self.sent_at = time.perf_counter()
+            self.conn.send(("infer", frame, task, robot_type))
+            self.pending, self.launch_tick = True, self.tick
+
+    def next_action(self):
+        """The action for this tick, and how long the arm had to wait for it (ms)."""
+        stall = 0.0
+        if self.pending and (self.conn.poll() or not self.queue):
+            t = time.perf_counter()
+            acts, ms = self.conn.recv()[1]
+            stall = (time.perf_counter() - t) * 1000 if not self.queue else 0.0
+            self.pending = False
+            d = self.tick - self.launch_tick  # ticks played since the frame it was computed from
+            self.queue = acts[d:] if d < len(acts) else acts[-1:]
+            self.chunks.append({"launch": self.launch_tick, "arrive": self.tick, "ms": round(ms, 1),
+                                "skipped": d, "stall_ms": round(stall, 1),
+                                "round_trip_ms": round((time.perf_counter() - self.sent_at) * 1000, 1)})
+        self.tick += 1
+        return self.queue.pop(0), stall
+
+    def finish(self):
+        """Wait for a request still running when the trial ended; its actions are not used."""
+        if self.pending:
+            self.conn.recv()
+            self.pending = False
+
+    def warm_up(self, frame, task, robot_type):
+        """Two full calls before any trial: the first call on the Mac's GPU is several times slower."""
+        if self.remote:
+            frame = pack_frame(frame)
+        _, ms = self._call("infer", frame, task, robot_type)
+        t = time.perf_counter()
+        _, ms2 = self._call("infer", frame, task, robot_type)
+        rt = time.perf_counter() - t
         self.reset()
-        self.act(frame, task, features, robot_type)
-        self.reset()
-        print(f"warmed up {self.arm}: first call {time.perf_counter() - t:.1f} s")
+        print(f"warmed up {self.arm}: first call {ms / 1000:.1f} s, then {ms2 / 1000:.2f} s per chunk"
+              + (f", {rt:.2f} s round trip from here" if self.remote else ""))
+
+    def close(self):
+        try:
+            self.conn.send(("stop",))
+            if self.remote:
+                self.conn.close()
+        except Exception:
+            pass
+        if self.proc is not None:
+            self.proc.join(timeout=5)
 
 
 def dataset_features(robot):
@@ -331,7 +485,7 @@ def wrap(text, width):
     return lines + [line]
 
 
-def run(win, robot, pol, L, head, features, api, folder, state):
+def run(win, robot, pol, L, head, features, api, folder, state, opts):
     """One trial. Returns a dict for the results row (without the score)."""
     pol.reset()
     obs = observe(robot)
@@ -352,29 +506,28 @@ def run(win, robot, pol, L, head, features, api, folder, state):
                     marks_attempts=marks["attempts"], marks_latency_s=marks["latency_s"])
         cv2.imwrite(str(folder / "frame0_marked.jpg"), cv2.cvtColor(M.draw(frame0, marks), cv2.COLOR_RGB2BGR))
     _, _, o_proc = make_default_processors()
-    video, log = VideoWriter(folder), open(folder / "steps.jsonl", "w")
-    infer_ms, late, ticks, ended_by, view = [], 0, 0, "time", frame0
+    video, log = (VideoWriter(folder) if opts.video else None), open(folder / "steps.jsonl", "w")
+    late, ticks, stall_ticks, ended_by, view = 0, 0, 0, "time", frame0
     try:
         while True:
             tick = time.perf_counter()
             obs = observe(robot)
             if marks:
                 obs["scene"] = M.draw(obs["scene"], marks)
-            new_chunk = pol.needs_chunk()
-            frame = build_dataset_frame(features, o_proc(obs), prefix=OBS_STR) if new_chunk else None
-            ti = time.perf_counter()
-            action = pol.act(frame, L["instruction"], features, robot.name)
-            tick_ms = (time.perf_counter() - ti) * 1000
-            if new_chunk:
-                infer_ms.append(tick_ms)
+            if pol.wants_frame():
+                pol.give_frame(build_dataset_frame(features, o_proc(obs), prefix=OBS_STR),
+                               L["instruction"], robot.name)
+            action, stall_ms = pol.next_action()
+            stall_ticks += stall_ms > 0
             robot.send_action(action)
-            video.add(obs["scene"], obs["wrist"])
+            if video:
+                video.add(obs["scene"], obs["wrist"])
             el = time.time() - t0
-            log.write(json.dumps({"t": round(el, 3), "infer_ms": round(tick_ms, 1), "new_chunk": new_chunk,
+            log.write(json.dumps({"t": round(el, 3), "tick": pol.tick, "stall_ms": round(stall_ms, 1), "queued": len(pol.queue),
                                   "state": joints(obs), "action": {k: round(float(v), 3) for k, v in action.items()}}) + "\n")
             view, ticks = obs["scene"], ticks + 1
             key = -1
-            if ticks % 2 == 0:
+            if ticks % opts.view_every == 0:
                 p = win.panel(head, f"Running   {el:5.1f} s", lines=[(t, 0.6, BLACK, 1) for t in wrap(L["instruction"], 30)],
                               footer="e end now   x void (setup problem)")
                 key = win.show(view, p) & 0xFF
@@ -391,11 +544,18 @@ def run(win, robot, pol, L, head, features, api, folder, state):
                 late += 1
             precise_sleep(max(spare, 0))
     finally:
-        video.close()
+        if video:
+            video.close()
         log.close()
+        pol.finish()
+        json.dump(pol.chunks, open(folder / "chunks.json", "w"), indent=1)
+    ms = [c["ms"] for c in pol.chunks]
+    skipped = [c["skipped"] for c in pol.chunks[1:]]
     info.update(ended_by=ended_by, duration_s=round(time.time() - t0, 1), ticks=ticks, late_ticks=late,
-                infer_ms_median=round(statistics.median(infer_ms), 1) if infer_ms else "",
-                infer_ms_max=round(max(infer_ms), 1) if infer_ms else "")
+                infer_ms_median=round(statistics.median(ms), 1) if ms else "",
+                infer_ms_max=round(max(ms), 1) if ms else "", chunks=len(pol.chunks),
+                skipped_median=statistics.median(skipped) if skipped else "", stall_ticks=stall_ticks,
+                stall_ms_total=round(sum(c["stall_ms"] for c in pol.chunks), 1))
     return info, start, view
 
 
@@ -451,6 +611,15 @@ def done_trials():
 
 def append(row):
     new = not RESULTS.exists()
+    if not new:  # an older file with fewer columns: rewrite it once with the current columns
+        with open(RESULTS) as f:
+            header = next(csv.reader(f), [])
+        if header != FIELDS:
+            rows = list(csv.DictReader(open(RESULTS)))
+            with open(RESULTS, "w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=FIELDS)
+                w.writeheader()
+                w.writerows({k: r.get(k, "") for k in FIELDS} for r in rows)
     with open(RESULTS, "a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         if new:
@@ -461,13 +630,16 @@ def append(row):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arms", required=True, help="comma-separated: B, C, C-ACT")
-    ap.add_argument("--checkpoint", type=int, required=True, help="training step, e.g. 20000")
+    ap.add_argument("--checkpoint", required=True, help="training step for every arm (20000), or per arm (B=20000,C-ACT=30000)")
+    ap.add_argument("--server", help="host[:port] of scripts/policy_server.py; every arm's model then runs there")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--smoke", action="store_true", help="the 5 smoke layouts (layouts/smoke.json)")
     g.add_argument("--eval", action="store_true", help="the 30 evaluation layouts, scored")
     g.add_argument("--layouts", help="comma-separated layout ids (kind 'dev': not part of any result)")
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
     ap.add_argument("--scale", type=float, default=1.4, help="window size")
+    ap.add_argument("--view-every", type=int, default=2, help="refresh the window every N control ticks while running")
+    ap.add_argument("--no-video", dest="video", action="store_false", help="do not record scene/wrist videos (diagnostics only)")
     ap.add_argument("--follower-port", default="/dev/tty.usbmodem5B141148491")
     ap.add_argument("--scene-cam", type=int, default=0)
     ap.add_argument("--wrist-cam", type=int, default=1)
@@ -476,6 +648,7 @@ def main():
 
     arms = [a.strip() for a in args.arms.split(",")]
     assert all(a in ARMS for a in arms), f"arms must be among {list(ARMS)}"
+    steps = parse_checkpoints(args.checkpoint, arms)
     main_layouts = json.load(open("layouts/layouts.json"))
     base = cv2.imread(main_layouts["meta"]["base_image"])
     if args.smoke:
@@ -490,20 +663,21 @@ def main():
             kind, layouts = "dev", [every[x.strip()] for x in args.layouts.split(",")]
     plan = [(L, a) for L in layouts for a in (L["arm_order"] if args.eval else arms) if a in arms]
     have = {(r["layout_id"], r["arm"]) for r in done_trials()
-            if r["kind"] == kind and r["checkpoint"] == str(args.checkpoint) and r["void"] != "True"}
+            if r["kind"] == kind and r["checkpoint"] == str(steps[r["arm"]] if r["arm"] in steps else "") and r["void"] != "True"}
     todo = plan if kind == "dev" else [(L, a) for L, a in plan if (L["layout_id"], a) not in have]
     print(f"{kind}: {len(plan)} trials planned, {len(plan) - len(todo)} already done, {len(todo)} to run")
     if not todo:
         return
 
-    policies = {a: Policy(a, args.checkpoint, args.device) for a in arms}
-    api = M.client() if any(ARMS[a]["rings"] for a in arms) else None
-    robot = connect_robot(args)
+    robot = connect_robot(args)  # not connected yet: the features only need its configuration
     features = dataset_features(robot)
+    policies = {a: Policy(a, steps[a], args.device, features, args.server) for a in arms}
+    api = M.client() if any(ARMS[a]["rings"] for a in arms) else None
+    robot.connect()
     _, _, o_proc = make_default_processors()
     obs = observe(robot)
     for a, pol in policies.items():
-        pol.warm_up(build_dataset_frame(features, o_proc(obs), prefix=OBS_STR), "warm up", features, robot.name)
+        pol.warm_up(build_dataset_frame(features, o_proc(obs), prefix=OBS_STR), "warm up", robot.name)
     win = Window(args.scale)
     k, state = 0, {}
     try:
@@ -517,17 +691,17 @@ def main():
                 k += 1
                 continue
             n = 1
-            while (RUNS / f"{kind}_{arm}_{L['layout_id']}_ck{args.checkpoint // 1000}k_{n}").exists():
+            while (RUNS / f"{kind}_{arm}_{L['layout_id']}_ck{steps[arm] // 1000}k_{n}").exists():
                 n += 1
-            trial_id = f"{kind}_{arm}_{L['layout_id']}_ck{args.checkpoint // 1000}k_{n}"
+            trial_id = f"{kind}_{arm}_{L['layout_id']}_ck{steps[arm] // 1000}k_{n}"
             folder = RUNS / trial_id
             folder.mkdir(parents=True)
-            info, start, final = run(win, robot, policies[arm], L, head, features, api, folder, state)
+            info, start, final = run(win, robot, policies[arm], L, head, features, api, folder, state, args)
             cv2.imwrite(str(folder / "final.jpg"), cv2.cvtColor(final, cv2.COLOR_RGB2BGR))
             win.show(final, win.panel(head, "Returning to rest...", footer=""), 1)
             return_to(robot, start)
             state.clear()
-            row = {"trial_id": trial_id, "kind": kind, "arm": arm, "checkpoint": args.checkpoint,
+            row = {"trial_id": trial_id, "kind": kind, "arm": arm, "checkpoint": steps[arm], "model_on": args.server and "server" or "local",
                    "layout_id": L["layout_id"], "condition": L["condition"], "instruction": L["instruction"], **info}
             if info["void"]:
                 append(row)
@@ -540,7 +714,8 @@ def main():
             json.dump(row, open(folder / "summary.json", "w"), indent=1, default=str)
             print(f"{trial_id}: progress {prog}{' (success)' if prog == 4 else ', ' + reason}"
                   f", {info.get('duration_s')} s, inference median {info.get('infer_ms_median')} ms"
-                  f" max {info.get('infer_ms_max')} ms, late ticks {info.get('late_ticks')}/{info.get('ticks')}")
+                  f" max {info.get('infer_ms_max')} ms over {info.get('chunks')} chunks, stalls {info.get('stall_ticks')}"
+                  f" ({info.get('stall_ms_total')} ms), late ticks {info.get('late_ticks')}/{info.get('ticks')}")
             k += 1
     finally:
         if state.get("start"):  # interrupted mid-trial (Ctrl-C or an error): fold the arm before torque goes
@@ -551,6 +726,8 @@ def main():
                 print(f"could not return the arm: {e}")
         cv2.destroyAllWindows()
         robot.disconnect()
+        for pol in policies.values():
+            pol.close()
     print(f"results: {RESULTS.relative_to(REPO)}")
 
 
