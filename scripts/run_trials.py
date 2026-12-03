@@ -14,6 +14,8 @@ Per trial, in one window:
           on the first scene frame gives the marks (arm_c.marks, as in training) and the rings are
           drawn on every scene frame before the policy sees it; the 120 s include that call.
           e: end now (done, or clearly stuck)   x: void (setup problem; the trial is run again)
+          The trial also ends by itself once the arm has moved away and then stayed settled near its
+          start pose for 3 s (see AUTO_END_*), or at 120 s.
   RETURN  the arm goes back to the pose it started from, lifting first. A held piece is
           released there; nothing after the end of the trial counts.
   SCORE   how far it got (0-4; 4 = success), what went wrong if below 4, then Enter to save.
@@ -60,6 +62,15 @@ from lerobot.utils.robot_utils import precise_sleep  # noqa: E402
 FPS = 30
 LIMIT_S = 120.0
 REPLAN_AT = 30  # ask for the next chunk, in the background, when this many queued actions (1 s) are left
+# Automatic end: the policies never learned to stop, so a trial ends by itself once the arm is back
+# at the pose it started from and has stayed there. Measured on B's first cloud trial (3 Dec): at
+# rest the joints jitter within about 2.3 units over 3 s and stay within about 6 units of the start
+# pose; during the task they move 20 to 130 units away.
+AUTO_END_AWAY = 20.0      # the arm must first have moved at least this far from its start pose (any joint)
+AUTO_END_NEAR = 10.0      # then every joint back within this of its start value
+AUTO_END_STILL = 4.0      # and no joint ranging more than this over the window
+AUTO_END_WINDOW_S = 3.0   # how long it must stay settled
+AUTO_END_MIN_S = 5.0      # never in the first 5 s of a trial
 RESULTS = REPO / "results" / "trials.csv"
 RUNS = REPO / "runs"
 SMOLVLA_RENAME = {"observation.images.scene": "observation.images.camera1",
@@ -508,6 +519,8 @@ def run(win, robot, pol, L, head, features, api, folder, state, opts):
     _, _, o_proc = make_default_processors()
     video, log = (VideoWriter(folder) if opts.video else None), open(folder / "steps.jsonl", "w")
     late, ticks, stall_ticks, ended_by, view = 0, 0, 0, "time", frame0
+    start_vec = np.array(list(start.values()))
+    moved_away, recent = False, []  # recent: (time, joint vector) over the last AUTO_END_WINDOW_S
     try:
         while True:
             tick = time.perf_counter()
@@ -537,6 +550,15 @@ def run(win, robot, pol, L, head, features, api, folder, state, opts):
             if key == ord("x"):
                 ended_by, info["void"] = "void", True
                 break
+            q = np.array([obs[k] for k in start])
+            moved_away = moved_away or bool(np.max(np.abs(q - start_vec)) >= AUTO_END_AWAY)
+            recent = [(tt, v) for tt, v in recent if el - tt <= AUTO_END_WINDOW_S] + [(el, q)]
+            if moved_away and el >= AUTO_END_MIN_S and el - recent[0][0] >= AUTO_END_WINDOW_S - 0.1:
+                window = np.array([v for _, v in recent])
+                if (np.max(np.abs(window - start_vec)) <= AUTO_END_NEAR
+                        and np.max(window.max(0) - window.min(0)) <= AUTO_END_STILL):
+                    ended_by = "auto_rest"
+                    break
             if el >= LIMIT_S:
                 break
             spare = 1 / FPS - (time.perf_counter() - tick)
