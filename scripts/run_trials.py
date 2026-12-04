@@ -677,8 +677,9 @@ def main():
         kind, layouts = "smoke", json.load(open("layouts/smoke.json"))["layouts"]
     else:
         every = {L["layout_id"]: L for L in main_layouts["layouts"]}
-        if os.path.exists("layouts/smoke.json"):
-            every.update({L["layout_id"]: L for L in json.load(open("layouts/smoke.json"))["layouts"]})
+        for extra in ("layouts/smoke.json", "layouts/same_spot.json"):  # dev runs may use these too
+            if os.path.exists(extra):
+                every.update({L["layout_id"]: L for L in json.load(open(extra))["layouts"]})
         if args.eval:
             kind, layouts = "scored", [L for L in main_layouts["layouts"] if L["set"] == "eval"]
         else:

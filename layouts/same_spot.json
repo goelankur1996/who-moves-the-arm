@@ -1,0 +1,168 @@
+{
+ "meta": {
+  "note": "Dev layouts for the same-spot test: one spot, one yaw, one container; only the object changes.",
+  "yaw_deg": 270.0,
+  "spots": {
+   "mid": "S-02",
+   "near": "S-03"
+  }
+ },
+ "layouts": [
+  {
+   "layout_id": "SS-mid-cube",
+   "set": "same_spot",
+   "condition": "E1",
+   "instruction": "put the orange cube in the mug",
+   "target": "orange_cube",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "orange_cube",
+     "role": "target",
+     "table_mm": [
+      211.6,
+      86.7
+     ],
+     "pixel": [
+      375.6,
+      281.2
+     ],
+     "yaw_deg": 270.0
+    }
+   ],
+   "image": "layouts/img/SS-mid-cube.jpg",
+   "distance_mm": 228.7,
+   "spot_from": "S-02"
+  },
+  {
+   "layout_id": "SS-mid-B",
+   "set": "same_spot",
+   "condition": "E1",
+   "instruction": "put the blue B in the mug",
+   "target": "blue_b",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "blue_b",
+     "role": "target",
+     "table_mm": [
+      211.6,
+      86.7
+     ],
+     "pixel": [
+      375.6,
+      281.2
+     ],
+     "yaw_deg": 270.0
+    }
+   ],
+   "image": "layouts/img/SS-mid-B.jpg",
+   "distance_mm": 228.7,
+   "spot_from": "S-02"
+  },
+  {
+   "layout_id": "SS-mid-D",
+   "set": "same_spot",
+   "condition": "E1",
+   "instruction": "put the green D in the mug",
+   "target": "green_d",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "green_d",
+     "role": "target",
+     "table_mm": [
+      211.6,
+      86.7
+     ],
+     "pixel": [
+      375.6,
+      281.2
+     ],
+     "yaw_deg": 270.0
+    }
+   ],
+   "image": "layouts/img/SS-mid-D.jpg",
+   "distance_mm": 228.7,
+   "spot_from": "S-02"
+  },
+  {
+   "layout_id": "SS-near-cube",
+   "set": "same_spot",
+   "condition": "E1",
+   "instruction": "put the orange cube in the mug",
+   "target": "orange_cube",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "orange_cube",
+     "role": "target",
+     "table_mm": [
+      151.0,
+      41.3
+     ],
+     "pixel": [
+      399.3,
+      325.7
+     ],
+     "yaw_deg": 270.0
+    }
+   ],
+   "image": "layouts/img/SS-near-cube.jpg",
+   "distance_mm": 156.5,
+   "spot_from": "S-03"
+  },
+  {
+   "layout_id": "SS-near-B",
+   "set": "same_spot",
+   "condition": "E1",
+   "instruction": "put the blue B in the mug",
+   "target": "blue_b",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "blue_b",
+     "role": "target",
+     "table_mm": [
+      151.0,
+      41.3
+     ],
+     "pixel": [
+      399.3,
+      325.7
+     ],
+     "yaw_deg": 270.0
+    }
+   ],
+   "image": "layouts/img/SS-near-B.jpg",
+   "distance_mm": 156.5,
+   "spot_from": "S-03"
+  },
+  {
+   "layout_id": "SS-near-D",
+   "set": "same_spot",
+   "condition": "E1",
+   "instruction": "put the green D in the mug",
+   "target": "green_d",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "green_d",
+     "role": "target",
+     "table_mm": [
+      151.0,
+      41.3
+     ],
+     "pixel": [
+      399.3,
+      325.7
+     ],
+     "yaw_deg": 270.0
+    }
+   ],
+   "image": "layouts/img/SS-near-D.jpg",
+   "distance_mm": 156.5,
+   "spot_from": "S-03"
+  }
+ ]
+}
