@@ -13,7 +13,6 @@ TYPES="g6e.12xlarge g5.12xlarge g6.12xlarge g5.8xlarge g6.8xlarge g6e.4xlarge g5
 REGION_LIST=(${REGIONS:-us-east-1 ap-south-1})
 DISK_GB=${DISK_GB:-400}
 NAME=wmta-train
-AMI_PARAM=/aws/service/deeplearning/ami/x86_64/base-oss-nvidia-driver-gpu-ubuntu-22.04/latest/ami-id
 vcpu() { case "$1" in *.12xlarge) echo 48 ;; *.8xlarge) echo 32 ;; *.4xlarge) echo 16 ;; *) echo 8 ;; esac; }
 
 MYIP=$(curl -s https://checkip.amazonaws.com)
@@ -21,7 +20,12 @@ echo "this Mac's IP: $MYIP"
 AMI=(); SG=(); SUBNETS=(); QUOTA=()
 for i in "${!REGION_LIST[@]}"; do
   r=${REGION_LIST[$i]}
-  AMI[$i]=$(aws ssm get-parameter --name $AMI_PARAM --region "$r" --query Parameter.Value --output text)
+  # The newest "Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 22.04)" from Amazon (looked up with
+  # describe-images: this AWS user may not read the public SSM parameter for it).
+  AMI[$i]=$(aws ec2 describe-images --region "$r" --owners amazon \
+            --filters "Name=name,Values=Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 22.04)*" Name=state,Values=available \
+            --query 'sort_by(Images,&CreationDate)[-1].ImageId' --output text)
+  if [[ "${AMI[$i]}" != ami-* ]]; then echo "$r: no Deep Learning AMI found (got '${AMI[$i]}'); stop"; exit 1; fi
   if ! aws ec2 describe-key-pairs --key-names "wmta-$r" --region "$r" >/dev/null 2>&1; then
     aws ec2 create-key-pair --key-name "wmta-$r" --region "$r" --query KeyMaterial --output text > ~/.ssh/"wmta-$r".pem
     chmod 600 ~/.ssh/"wmta-$r".pem
@@ -67,7 +71,7 @@ while true; do
           echo "ssh -i ~/.ssh/wmta-$r.pem ubuntu@$ip"
           exit 0
         fi
-        echo "  $t in $r ($s): $(echo "$out" | grep -oE 'InsufficientInstanceCapacity|Unsupported|VcpuLimitExceeded|InstanceLimitExceeded|InvalidParameterValue|UnauthorizedOperation' | head -1)"
+        echo "  $t in $r ($s): $(echo "$out" | sed -n 's/.*An error occurred (\([^)]*\)).*/\1/p' | head -1)"
       done
     done
   done

@@ -7,17 +7,18 @@
 
 Per trial, in one window:
   PLACE   live scene with the layout's ghost. Pieces on their outlines, containers on their dots,
-          arm at rest.   space: start   a: ghost blend   s: skip this trial   q: quit
+          arm at the demonstrations' start pose (calib/start_pose_demos.json; the arm is driven
+          there when the session starts and after every trial).   space: start   a: ghost blend   s: skip this trial   q: quit
   RUN     the policy drives the arm at 30 Hz for at most 120 s. The next chunk of actions is
           computed in the background while the current one plays (see Policy), so the arm does
           not stop for inference; any stall is logged per trial. For C and C-ACT, one Claude call
           on the first scene frame gives the marks (arm_c.marks, as in training) and the rings are
           drawn on every scene frame before the policy sees it; the 120 s include that call.
           e: end now (done, or clearly stuck)   x: void (setup problem; the trial is run again)
-          The trial also ends by itself once the arm has moved away and then stayed settled near its
-          start pose for 3 s (see AUTO_END_*), or at 120 s.
-  RETURN  the arm goes back to the pose it started from, lifting first. A held piece is
-          released there; nothing after the end of the trial counts.
+          The trial also ends by itself once the arm has reached out (shoulder lift or elbow) and
+          then stayed settled near its start pose for 3 s (see AUTO_END_*), or at 120 s.
+  RETURN  the arm goes back to the start pose, lifting first; a held piece is released there
+          (the gripper opens, then closes). Nothing after the end of the trial counts.
   SCORE   how far it got (0-4; 4 = success), what went wrong if below 4, then Enter to save.
 
 With --eval each layout runs the arms in its preregistered arm_order (A skipped). Trials already
@@ -62,23 +63,37 @@ from lerobot.utils.robot_utils import precise_sleep  # noqa: E402
 FPS = 30
 LIMIT_S = 120.0
 REPLAN_AT = 30  # ask for the next chunk, in the background, when this many queued actions (1 s) are left
-# Automatic end: the policies never learned to stop, so a trial ends by itself once the arm is back
-# at the pose it started from and has stayed there. Measured on B's first cloud trial (3 Dec): at
-# rest the joints jitter within about 2.3 units over 3 s and stay within about 6 units of the start
-# pose; during the task they move 20 to 130 units away.
-AUTO_END_AWAY = 20.0      # the arm must first have moved at least this far from its start pose (any joint)
-AUTO_END_NEAR = 10.0      # then every joint back within this of its start value
-AUTO_END_STILL = 4.0      # and no joint ranging more than this over the window
+# Automatic end: the policies never learned to stop, so a trial ends by itself once the arm has
+# reached out and come back to rest. Revised 6 Dec (PREREG deviation 12) from the 3-4 Dec trials:
+# "reached out" counts only the shoulder lift and the elbow (a swaying base alone ended one trial
+# that never left rest), and "back at rest" ignores the wrist roll and the gripper, which a policy
+# often leaves 13-20 units from where they started (two trials sat at rest for 100 s without ending).
+# During the task the lift and elbow move 50 to 130 units; at rest the joints jitter within about
+# 2.3 units over 3 s, the base within about 7.5.
+AUTO_END_AWAY_JOINTS = ["shoulder_lift.pos", "elbow_flex.pos"]
+AUTO_END_AWAY = 20.0      # one of these must first have moved at least this far from its start value
+AUTO_END_REST_JOINTS = ["shoulder_lift.pos", "elbow_flex.pos", "wrist_flex.pos"]
+AUTO_END_NEAR = 10.0      # then each of these back within this of its start value
+AUTO_END_STILL = 4.0      # and none of them ranging more than this over the window
+AUTO_END_PAN_NEAR = 15.0  # the base back within this of its start value
+AUTO_END_PAN_STILL = 8.0  # and not ranging more than this
 AUTO_END_WINDOW_S = 3.0   # how long it must stay settled
 AUTO_END_MIN_S = 5.0      # never in the first 5 s of a trial
+# A new chunk replaces the queue gradually: over its first BLEND_TICKS actions it is mixed with the
+# actions the previous chunk planned for the same ticks, its weight rising linearly from
+# 1/(BLEND_TICKS+1) to 1 (deviation 12; before, the switch was immediate and the arm jolted).
+BLEND_TICKS = 10
+START_POSE = json.load(open(Path(__file__).resolve().parent.parent / "calib" / "start_pose_demos.json"))["pose"]
+RELEASE_OPEN = 30.0       # gripper opening used to drop a held piece at the end of a trial
 RESULTS = REPO / "results" / "trials.csv"
 RUNS = REPO / "runs"
 SMOLVLA_RENAME = {"observation.images.scene": "observation.images.camera1",
                   "observation.images.wrist": "observation.images.camera2"}
 ARMS = {
-    "B": {"repo": "ankurcw/wmta_B_smolvla", "rings": False, "rename": SMOLVLA_RENAME},
-    "C": {"repo": "ankurcw/wmta_C_smolvla", "rings": True, "rename": SMOLVLA_RENAME},
-    "C-ACT": {"repo": "ankurcw/wmta_C-ACT_act", "rings": True, "rename": {}},
+    # the retrained models (deviation 12); the first ones are in the same repo names without "_r2"
+    "B": {"repo": "ankurcw/wmta_B_smolvla_r2", "rings": False, "rename": SMOLVLA_RENAME},
+    "C": {"repo": "ankurcw/wmta_C_smolvla_r2", "rings": True, "rename": SMOLVLA_RENAME},
+    "C-ACT": {"repo": "ankurcw/wmta_C-ACT_act_r2", "rings": True, "rename": {}},
 }
 LIFT_JOINTS = ["shoulder_lift.pos", "elbow_flex.pos", "wrist_flex.pos"]
 RETURN_SPEED = 40.0  # deg/s
@@ -106,7 +121,7 @@ FIELDS = ["trial_id", "kind", "arm", "checkpoint", "model_on", "layout_id", "con
           "success", "progress", "reason", "failed_step", "note", "duration_s", "ended_by",
           "marks_grasp", "marks_release", "marks_attempts", "marks_latency_s",
           "infer_ms_median", "infer_ms_max", "chunks", "skipped_median", "stall_ticks", "stall_ms_total",
-          "late_ticks", "ticks", "started_at"]
+          "late_ticks", "ticks", "started_at", "start_dev", "model_repo"]
 
 # ---------------------------------------------------------------- look
 W_LIVE, W_PANEL, H = 640, 420, 480
@@ -214,11 +229,17 @@ def drive(robot, target, speed=RETURN_SPEED):
     time.sleep(0.4)
 
 
-def return_to(robot, start):
-    """Lift (shoulder, elbow, wrist flex to their start values), then pan, roll and gripper."""
+def return_to(robot, target, release=False):
+    """Lift (shoulder, elbow, wrist flex to their target values), then pan and roll with the gripper
+    as it is; with release, open the gripper (dropping a held piece) before closing it to its target."""
     cur = joints(observe(robot))
-    drive(robot, {**cur, **{k: start[k] for k in LIFT_JOINTS}})
-    drive(robot, start)
+    drive(robot, {**cur, **{k: target[k] for k in LIFT_JOINTS}})
+    grip = joints(observe(robot))["gripper.pos"]
+    drive(robot, {**target, "gripper.pos": grip})
+    if release:
+        drive(robot, {**target, "gripper.pos": max(grip, RELEASE_OPEN)})
+        time.sleep(0.5)
+    drive(robot, target)
 
 
 class LocalPolicy:
@@ -381,7 +402,11 @@ class Policy:
             stall = (time.perf_counter() - t) * 1000 if not self.queue else 0.0
             self.pending = False
             d = self.tick - self.launch_tick  # ticks played since the frame it was computed from
-            self.queue = acts[d:] if d < len(acts) else acts[-1:]
+            new = acts[d:] if d < len(acts) else acts[-1:]
+            for i in range(min(BLEND_TICKS, len(new), len(self.queue))):  # fade from the old plan to the new
+                w = (i + 1) / (BLEND_TICKS + 1)
+                new[i] = {k: w * new[i][k] + (1 - w) * self.queue[i][k] for k in new[i]}
+            self.queue = new
             self.chunks.append({"launch": self.launch_tick, "arrive": self.tick, "ms": round(ms, 1),
                                 "skipped": d, "stall_ms": round(stall, 1),
                                 "round_trip_ms": round((time.perf_counter() - self.sent_at) * 1000, 1)})
@@ -500,10 +525,12 @@ def run(win, robot, pol, L, head, features, api, folder, state, opts):
     """One trial. Returns a dict for the results row (without the score)."""
     pol.reset()
     obs = observe(robot)
-    start = state["start"] = joints(obs)  # main returns the arm here even if this is interrupted
+    start = joints(obs)
+    state["start"] = START_POSE  # main returns the arm there even if this is interrupted
     frame0 = obs["scene"].copy()
     t0 = time.time()
-    info = {"started_at": time.strftime("%Y-%m-%d %H:%M:%S"), "void": False}
+    info = {"started_at": time.strftime("%Y-%m-%d %H:%M:%S"), "void": False,
+            "start_dev": round(max(abs(start[k] - START_POSE[k]) for k in START_POSE), 1)}  # how far from the start pose
     marks = None
     cv2.imwrite(str(folder / "frame0.jpg"), cv2.cvtColor(frame0, cv2.COLOR_RGB2BGR))
     if pol.cfg["rings"]:
@@ -519,7 +546,6 @@ def run(win, robot, pol, L, head, features, api, folder, state, opts):
     _, _, o_proc = make_default_processors()
     video, log = (VideoWriter(folder) if opts.video else None), open(folder / "steps.jsonl", "w")
     late, ticks, stall_ticks, ended_by, view = 0, 0, 0, "time", frame0
-    start_vec = np.array(list(start.values()))
     moved_away, recent = False, []  # recent: (time, joint vector) over the last AUTO_END_WINDOW_S
     try:
         while True:
@@ -550,13 +576,15 @@ def run(win, robot, pol, L, head, features, api, folder, state, opts):
             if key == ord("x"):
                 ended_by, info["void"] = "void", True
                 break
-            q = np.array([obs[k] for k in start])
-            moved_away = moved_away or bool(np.max(np.abs(q - start_vec)) >= AUTO_END_AWAY)
+            q = {k: float(obs[k]) for k in start}
+            moved_away = moved_away or any(abs(q[k] - start[k]) >= AUTO_END_AWAY for k in AUTO_END_AWAY_JOINTS)
             recent = [(tt, v) for tt, v in recent if el - tt <= AUTO_END_WINDOW_S] + [(el, q)]
             if moved_away and el >= AUTO_END_MIN_S and el - recent[0][0] >= AUTO_END_WINDOW_S - 0.1:
-                window = np.array([v for _, v in recent])
-                if (np.max(np.abs(window - start_vec)) <= AUTO_END_NEAR
-                        and np.max(window.max(0) - window.min(0)) <= AUTO_END_STILL):
+                def settled(k, near, still):
+                    vals = [v[k] for _, v in recent]
+                    return max(abs(x - start[k]) for x in vals) <= near and max(vals) - min(vals) <= still
+                if (all(settled(k, AUTO_END_NEAR, AUTO_END_STILL) for k in AUTO_END_REST_JOINTS)
+                        and settled("shoulder_pan.pos", AUTO_END_PAN_NEAR, AUTO_END_PAN_STILL)):
                     ended_by = "auto_rest"
                     break
             if el >= LIMIT_S:
@@ -686,7 +714,8 @@ def main():
             kind, layouts = "dev", [every[x.strip()] for x in args.layouts.split(",")]
     plan = [(L, a) for L in layouts for a in (L["arm_order"] if args.eval else arms) if a in arms]
     have = {(r["layout_id"], r["arm"]) for r in done_trials()
-            if r["kind"] == kind and r["checkpoint"] == str(steps[r["arm"]] if r["arm"] in steps else "") and r["void"] != "True"}
+            if r["kind"] == kind and r["checkpoint"] == str(steps[r["arm"]] if r["arm"] in steps else "") and r["void"] != "True"
+            and r.get("model_repo") == ARMS.get(r["arm"], {}).get("repo")}  # rows of the first models (no model_repo) never count
     todo = plan if kind == "dev" else [(L, a) for L, a in plan if (L["layout_id"], a) not in have]
     print(f"{kind}: {len(plan)} trials planned, {len(plan) - len(todo)} already done, {len(todo)} to run")
     if not todo:
@@ -698,6 +727,8 @@ def main():
     api = M.client() if any(ARMS[a]["rings"] for a in arms) else None
     robot.connect()
     _, _, o_proc = make_default_processors()
+    print("moving the arm to the start pose (calib/start_pose_demos.json)...")
+    return_to(robot, START_POSE)
     obs = observe(robot)
     for a, pol in policies.items():
         pol.warm_up(build_dataset_frame(features, o_proc(obs), prefix=OBS_STR), "warm up", robot.name)
@@ -721,10 +752,11 @@ def main():
             folder.mkdir(parents=True)
             info, start, final = run(win, robot, policies[arm], L, head, features, api, folder, state, args)
             cv2.imwrite(str(folder / "final.jpg"), cv2.cvtColor(final, cv2.COLOR_RGB2BGR))
-            win.show(final, win.panel(head, "Returning to rest...", footer=""), 1)
-            return_to(robot, start)
+            win.show(final, win.panel(head, "Returning to the start pose...", footer=""), 1)
+            return_to(robot, START_POSE, release=True)
             state.clear()
             row = {"trial_id": trial_id, "kind": kind, "arm": arm, "checkpoint": steps[arm], "model_on": args.server and "server" or "local",
+                   "model_repo": ARMS[arm]["repo"],
                    "layout_id": L["layout_id"], "condition": L["condition"], "instruction": L["instruction"], **info}
             if info["void"]:
                 append(row)
@@ -742,9 +774,9 @@ def main():
             k += 1
     finally:
         if state.get("start"):  # interrupted mid-trial (Ctrl-C or an error): fold the arm before torque goes
-            print("returning the arm to its start pose before disconnecting...")
+            print("returning the arm to the start pose before disconnecting...")
             try:
-                return_to(robot, state["start"])
+                return_to(robot, state["start"], release=True)
             except Exception as e:
                 print(f"could not return the arm: {e}")
         cv2.destroyAllWindows()
