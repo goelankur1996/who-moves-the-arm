@@ -683,7 +683,7 @@ def main():
     ap.add_argument("--checkpoint", required=True, help="training step for every arm (20000), or per arm (B=20000,C-ACT=30000)")
     ap.add_argument("--server", help="host[:port] of scripts/policy_server.py; every arm's model then runs there")
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--smoke", action="store_true", help="the 5 smoke layouts (layouts/smoke.json)")
+    g.add_argument("--smoke", action="store_true", help="the 5 smoke layouts (layouts/smoke.json, set 'smoke'; retired ones are skipped)")
     g.add_argument("--eval", action="store_true", help="the 30 evaluation layouts, scored")
     g.add_argument("--layouts", help="comma-separated layout ids (kind 'dev': not part of any result)")
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
@@ -702,7 +702,7 @@ def main():
     main_layouts = json.load(open("layouts/layouts.json"))
     base = cv2.imread(main_layouts["meta"]["base_image"])
     if args.smoke:
-        kind, layouts = "smoke", json.load(open("layouts/smoke.json"))["layouts"]
+        kind, layouts = "smoke", [L for L in json.load(open("layouts/smoke.json"))["layouts"] if L["set"] == "smoke"]
     else:
         every = {L["layout_id"]: L for L in main_layouts["layouts"]}
         for extra in ("layouts/smoke.json", "layouts/same_spot.json"):  # dev runs may use these too

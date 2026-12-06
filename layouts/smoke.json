@@ -32,7 +32,12 @@
    "arm_px": 25
   },
   "yaw": "degrees, anticlockwise in the table frame, uniform 0-360",
-  "smoke_seed": 20261127
+  "smoke_seed": 20261127,
+  "replace_seed": 20261206,
+  "distance_band_mm": [
+   200.0,
+   280.0
+  ]
  },
  "layouts": [
   {
@@ -85,7 +90,7 @@
   },
   {
    "layout_id": "S-03",
-   "set": "smoke",
+   "set": "smoke_retired",
    "condition": "E1",
    "instruction": "put the green D in the mug",
    "target": "green_d",
@@ -105,7 +110,8 @@
      "yaw_deg": 61.3
     }
    ],
-   "image": "layouts/img/S-03.jpg"
+   "image": "layouts/img/S-03.jpg",
+   "retired_because": "nearer than 200 mm to the arm's base (deviation 13); replaced by S-06"
   },
   {
    "layout_id": "S-04",
@@ -133,7 +139,7 @@
   },
   {
    "layout_id": "S-05",
-   "set": "smoke",
+   "set": "smoke_retired",
    "condition": "E1",
    "instruction": "put the blue B in the pink tumbler",
    "target": "blue_b",
@@ -153,7 +159,58 @@
      "yaw_deg": 223.6
     }
    ],
-   "image": "layouts/img/S-05.jpg"
+   "image": "layouts/img/S-05.jpg",
+   "retired_because": "nearer than 200 mm to the arm's base (deviation 13); replaced by S-07"
+  },
+  {
+   "layout_id": "S-06",
+   "set": "smoke",
+   "condition": "E1",
+   "instruction": "put the green D in the mug",
+   "target": "green_d",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "green_d",
+     "role": "target",
+     "table_mm": [
+      205.5,
+      5.5
+     ],
+     "pixel": [
+      434.8,
+      296.5
+     ],
+     "yaw_deg": 262.6
+    }
+   ],
+   "image": "layouts/img/S-06.jpg",
+   "replaces": "S-03"
+  },
+  {
+   "layout_id": "S-07",
+   "set": "smoke",
+   "condition": "E1",
+   "instruction": "put the blue B in the pink tumbler",
+   "target": "blue_b",
+   "container": "pink_tumbler",
+   "pieces": [
+    {
+     "id": "blue_b",
+     "role": "target",
+     "table_mm": [
+      254.3,
+      41.8
+     ],
+     "pixel": [
+      413.9,
+      263.6
+     ],
+     "yaw_deg": 59.6
+    }
+   ],
+   "image": "layouts/img/S-07.jpg",
+   "replaces": "S-05"
   }
  ]
 }
