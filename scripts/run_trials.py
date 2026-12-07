@@ -94,6 +94,8 @@ ARMS = {
     "B": {"repo": "ankurcw/wmta_B_smolvla_r2", "rings": False, "rename": SMOLVLA_RENAME},
     "C": {"repo": "ankurcw/wmta_C_smolvla_r2", "rings": True, "rename": SMOLVLA_RENAME},
     "C-ACT": {"repo": "ankurcw/wmta_C-ACT_act_r2", "rings": True, "rename": {}},
+    # deviation 15: arm C's trained policy, with the two points from a small VLM on the model server
+    "C-Q": {"repo": "ankurcw/wmta_C_smolvla_r2", "rings": True, "rename": SMOLVLA_RENAME, "pointer": "qwen3vl-2b"},
 }
 LIFT_JOINTS = ["shoulder_lift.pos", "elbow_flex.pos", "wrist_flex.pos"]
 RETURN_SPEED = 40.0  # deg/s
@@ -121,7 +123,7 @@ FIELDS = ["trial_id", "kind", "arm", "checkpoint", "model_on", "layout_id", "con
           "success", "progress", "reason", "failed_step", "note", "duration_s", "ended_by",
           "marks_grasp", "marks_release", "marks_attempts", "marks_latency_s",
           "infer_ms_median", "infer_ms_max", "chunks", "skipped_median", "stall_ticks", "stall_ms_total",
-          "late_ticks", "ticks", "started_at", "start_dev", "model_repo"]
+          "late_ticks", "ticks", "started_at", "start_dev", "model_repo", "marks_model"]
 
 # ---------------------------------------------------------------- look
 W_LIVE, W_PANEL, H = 640, 420, 480
@@ -413,6 +415,18 @@ class Policy:
         self.tick += 1
         return self.queue.pop(0), stall
 
+    def point(self, rgb, instruction):
+        """Arm C-Q: the small VLM's marks for this frame, computed on the model server (raises M.NoMarks)."""
+        assert self.remote and not self.pending
+        ok, buf = cv2.imencode(".jpg", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])
+        t = time.time()
+        self.conn.send(("point", ("jpg", buf.tobytes()), instruction))
+        kind, out = self.conn.recv()
+        if kind != "marks":
+            raise M.NoMarks(out)
+        out["latency_s"] = round(time.time() - t, 2)  # wall clock from here, network included
+        return out
+
     def finish(self):
         """Wait for a request still running when the trial ended; its actions are not used."""
         if self.pending:
@@ -534,14 +548,16 @@ def run(win, robot, pol, L, head, features, api, folder, state, opts):
     marks = None
     cv2.imwrite(str(folder / "frame0.jpg"), cv2.cvtColor(frame0, cv2.COLOR_RGB2BGR))
     if pol.cfg["rings"]:
-        win.show(frame0, win.panel(head, "Asking Claude for marks...", footer="(up to 3 attempts)"), 1)
+        small = pol.cfg.get("pointer")
+        win.show(frame0, win.panel(head, f"Asking {small or 'Claude'} for marks...",
+                                   footer="(1 attempt)" if small else "(up to 3 attempts)"), 1)
         try:
-            marks = M.get_marks(frame0, L["instruction"], api)
+            marks = pol.point(frame0, L["instruction"]) if small else M.get_marks(frame0, L["instruction"], api)
         except M.NoMarks as e:
             info.update(ended_by="no_marks", duration_s=round(time.time() - t0, 1), note=str(e)[:300])
             return info, start, frame0
         info.update(marks_grasp=marks["grasp"], marks_release=marks["release"],
-                    marks_attempts=marks["attempts"], marks_latency_s=marks["latency_s"])
+                    marks_attempts=marks["attempts"], marks_latency_s=marks["latency_s"], marks_model=marks["model"])
         cv2.imwrite(str(folder / "frame0_marked.jpg"), cv2.cvtColor(M.draw(frame0, marks), cv2.COLOR_RGB2BGR))
     _, _, o_proc = make_default_processors()
     video, log = (VideoWriter(folder) if opts.video else None), open(folder / "steps.jsonl", "w")
@@ -679,7 +695,7 @@ def append(row):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arms", required=True, help="comma-separated: B, C, C-ACT")
+    ap.add_argument("--arms", required=True, help="comma-separated: B, C, C-ACT, C-Q (C-Q needs --server)")
     ap.add_argument("--checkpoint", required=True, help="training step for every arm (20000), or per arm (B=20000,C-ACT=30000)")
     ap.add_argument("--server", help="host[:port] of scripts/policy_server.py; every arm's model then runs there")
     g = ap.add_mutually_exclusive_group(required=True)
@@ -698,6 +714,7 @@ def main():
 
     arms = [a.strip() for a in args.arms.split(",")]
     assert all(a in ARMS for a in arms), f"arms must be among {list(ARMS)}"
+    assert args.server or not any(ARMS[a].get("pointer") for a in arms), "C-Q's pointer runs on the model server: add --server"
     steps = parse_checkpoints(args.checkpoint, arms)
     main_layouts = json.load(open("layouts/layouts.json"))
     base = cv2.imread(main_layouts["meta"]["base_image"])
@@ -712,7 +729,9 @@ def main():
             kind, layouts = "scored", [L for L in main_layouts["layouts"] if L["set"] == "eval"]
         else:
             kind, layouts = "dev", [every[x.strip()] for x in args.layouts.split(",")]
-    plan = [(L, a) for L in layouts for a in (L["arm_order"] if args.eval else arms) if a in arms]
+    # arms added after the preregistration (C-Q) are not in a layout's arm_order: they run after the others
+    plan = [(L, a) for L in layouts for a in ((L["arm_order"] + [x for x in arms if x not in L["arm_order"]])
+                                              if args.eval else arms) if a in arms]
     have = {(r["layout_id"], r["arm"]) for r in done_trials()
             if r["kind"] == kind and r["checkpoint"] == str(steps[r["arm"]] if r["arm"] in steps else "") and r["void"] != "True"
             and r.get("model_repo") == ARMS.get(r["arm"], {}).get("repo")}  # rows of the first models (no model_repo) never count
@@ -724,7 +743,7 @@ def main():
     robot = connect_robot(args)  # not connected yet: the features only need its configuration
     features = dataset_features(robot)
     policies = {a: Policy(a, steps[a], args.device, features, args.server) for a in arms}
-    api = M.client() if any(ARMS[a]["rings"] for a in arms) else None
+    api = M.client() if any(ARMS[a]["rings"] and not ARMS[a].get("pointer") for a in arms) else None
     robot.connect()
     _, _, o_proc = make_default_processors()
     print("moving the arm to the start pose (calib/start_pose_demos.json)...")

@@ -1,0 +1,13 @@
+model,set,n,grasp_hit,grasp_median_px,release_hit,release_median_px,both_hit,latency_ms
+claude-opus-5-5,demo,80,100,2.7,100,2.6,100,2450
+claude-opus-5-5,eval,30,100,2.5,100,2.6,100,2805
+claude-opus-5-5,smoke,5,100,2.1,100,4.6,100,2610
+claude-opus-5-5,all,115,100,2.7,100,2.7,100,2560
+qwen3vl-2b,demo,80,100,5.0,100,3.0,100,996
+qwen3vl-2b,eval,30,100,3.8,100,5.2,100,1005
+qwen3vl-2b,smoke,5,100,4.4,80,7.8,80,1005
+qwen3vl-2b,all,115,100,4.5,99,3.0,99,997
+qwen3vl-4b,demo,80,100,3.8,100,4.6,100,1328
+qwen3vl-4b,eval,30,100,3.2,100,5.3,100,1326
+qwen3vl-4b,smoke,5,100,3.8,100,8.4,100,1334
+qwen3vl-4b,all,115,100,3.6,100,5.7,100,1329
