@@ -1,0 +1,46 @@
+{
+ "seed": 20261208,
+ "pilot_seed": 20261209,
+ "n": 10,
+ "pilot_per_condition": 2,
+ "band_mm": [
+  200,
+  320
+ ],
+ "G1": {
+  "targets": [
+   "yellow_a",
+   "pink_cylinder",
+   "black_cap",
+   "red_block"
+  ],
+  "distractors": [
+   "orange_cube",
+   "blue_b",
+   "green_d"
+  ]
+ },
+ "G2": {
+  "objects": [
+   "blue_b",
+   "green_d",
+   "orange_cube"
+  ],
+  "copies": 2,
+  "rules": [
+   "leftmost",
+   "rightmost",
+   "nearest_mug",
+   "nearest_pink_tumbler"
+  ]
+ },
+ "G3": {
+  "container": "yellow_bowl",
+  "targets": [
+   "orange_cube",
+   "blue_b",
+   "green_d"
+  ]
+ },
+ "note": "objects chosen 8 Dec from calib/study2_candidates.jpg (see study2_keep_away_v1.png); cut out by scripts/extract_objects.py"
+}

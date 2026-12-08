@@ -1,0 +1,369 @@
+{
+ "meta": {
+  "calib": "calib/touch_calib_v2.json",
+  "base_image": "calib/layout_base_v2.jpg",
+  "eval_seed": 20261123,
+  "demo_seed": 20261125,
+  "week3_seed_reserved": 20261124,
+  "container_px": {
+   "pink_tumbler": [
+    254,
+    313
+   ],
+   "mug": [
+    501,
+    269
+   ]
+  },
+  "container_table_mm": {
+   "pink_tumbler": [
+    122.6,
+    230.2
+   ],
+   "mug": [
+    271.9,
+    -73.9
+   ]
+  },
+  "clearances": {
+   "container_mm": 80,
+   "edge_mm": 10,
+   "piece_sep_mm": 70,
+   "arm_px": 25
+  },
+  "yaw": "degrees, anticlockwise in the table frame, uniform 0-360",
+  "replace_seed": 20261207,
+  "distance_band_mm": [
+   200.0,
+   320.0
+  ],
+  "replaced_layouts": [
+   "E1-01",
+   "E1-04",
+   "E1-05",
+   "E1-09",
+   "E2-01",
+   "E2-03",
+   "E2-04",
+   "E2-05",
+   "E2-07",
+   "E2-08",
+   "E3-01",
+   "E3-07",
+   "E3-08",
+   "E3-10"
+  ],
+  "config": {
+   "seed": 20261208,
+   "pilot_seed": 20261209,
+   "n": 10,
+   "pilot_per_condition": 2,
+   "band_mm": [
+    200,
+    320
+   ],
+   "G1": {
+    "targets": [
+     "yellow_a",
+     "pink_cylinder",
+     "black_cap",
+     "red_block"
+    ],
+    "distractors": [
+     "orange_cube",
+     "blue_b",
+     "green_d"
+    ]
+   },
+   "G2": {
+    "objects": [
+     "blue_b",
+     "green_d",
+     "orange_cube"
+    ],
+    "copies": 2,
+    "rules": [
+     "leftmost",
+     "rightmost",
+     "nearest_mug",
+     "nearest_pink_tumbler"
+    ]
+   },
+   "G3": {
+    "container": "yellow_bowl",
+    "targets": [
+     "orange_cube",
+     "blue_b",
+     "green_d"
+    ]
+   },
+   "note": "objects chosen 8 Dec from calib/study2_candidates.jpg (see study2_keep_away_v1.png); cut out by scripts/extract_objects.py"
+  },
+  "band_mm": [
+   200,
+   320
+  ],
+  "sep_px": 50,
+  "sep_mm": 40
+ },
+ "layouts": [
+  {
+   "layout_id": "P-22",
+   "set": "pilot",
+   "condition": "G2",
+   "image": "layouts/img/P-22.jpg",
+   "instruction": "put the right green D in the mug",
+   "target": "green_d",
+   "container": "mug",
+   "rule": "rightmost",
+   "pieces": [
+    {
+     "id": "green_d",
+     "role": "target",
+     "table_mm": [
+      276.5,
+      6.7
+     ],
+     "pixel": [
+      441.4,
+      256.2
+     ],
+     "yaw_deg": 355.6,
+     "instance": 1
+    },
+    {
+     "id": "green_d",
+     "role": "distractor",
+     "table_mm": [
+      199.0,
+      69.2
+     ],
+     "pixel": [
+      386.0,
+      290.9
+     ],
+     "yaw_deg": 232.4,
+     "instance": 2
+    }
+   ],
+   "arm_order": [
+    "B",
+    "C-Q"
+   ]
+  },
+  {
+   "layout_id": "P-21",
+   "set": "pilot",
+   "condition": "G2",
+   "image": "layouts/img/P-21.jpg",
+   "instruction": "put the left blue B in the pink tumbler",
+   "target": "blue_b",
+   "container": "pink_tumbler",
+   "rule": "leftmost",
+   "pieces": [
+    {
+     "id": "blue_b",
+     "role": "target",
+     "table_mm": [
+      216.8,
+      192.3
+     ],
+     "pixel": [
+      305.2,
+      264.6
+     ],
+     "yaw_deg": 222.3,
+     "instance": 1
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      252.7,
+      10.7
+     ],
+     "pixel": [
+      436.0,
+      268.4
+     ],
+     "yaw_deg": 10.7,
+     "instance": 2
+    }
+   ],
+   "arm_order": [
+    "C-Q",
+    "B"
+   ]
+  },
+  {
+   "layout_id": "P-11",
+   "set": "pilot",
+   "condition": "G1",
+   "image": "layouts/img/P-11.jpg",
+   "instruction": "put the yellow A in the pink tumbler",
+   "target": "yellow_a",
+   "container": "pink_tumbler",
+   "pieces": [
+    {
+     "id": "yellow_a",
+     "role": "target",
+     "table_mm": [
+      303.6,
+      36.9
+     ],
+     "pixel": [
+      423.2,
+      239.1
+     ],
+     "yaw_deg": 27.0
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      226.1,
+      114.6
+     ],
+     "pixel": [
+      358.8,
+      269.5
+     ],
+     "yaw_deg": 231.0
+    }
+   ],
+   "arm_order": [
+    "B",
+    "C-Q"
+   ]
+  },
+  {
+   "layout_id": "P-12",
+   "set": "pilot",
+   "condition": "G1",
+   "image": "layouts/img/P-12.jpg",
+   "instruction": "put the pink cylinder in the mug",
+   "target": "pink_cylinder",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "pink_cylinder",
+     "role": "target",
+     "table_mm": [
+      217.0,
+      60.0
+     ],
+     "pixel": [
+      395.6,
+      281.8
+     ],
+     "yaw_deg": 212.6
+    },
+    {
+     "id": "green_d",
+     "role": "distractor",
+     "table_mm": [
+      195.6,
+      -48.0
+     ],
+     "pixel": [
+      476.4,
+      311.1
+     ],
+     "yaw_deg": 154.8
+    }
+   ],
+   "arm_order": [
+    "C-Q",
+    "B"
+   ]
+  },
+  {
+   "layout_id": "P-31",
+   "set": "pilot",
+   "condition": "G3",
+   "image": "layouts/img/P-31.jpg",
+   "instruction": "put the orange cube in the yellow bowl",
+   "target": "orange_cube",
+   "container": "yellow_bowl",
+   "new_container": "yellow_bowl",
+   "replaces": "pink_tumbler",
+   "rims": {
+    "mug": [
+     521.0,
+     250.5,
+     22.3,
+     19.8
+    ],
+    "yellow_bowl": [
+     254.0,
+     312.9,
+     43.8,
+     45.2
+    ]
+   },
+   "pieces": [
+    {
+     "id": "orange_cube",
+     "role": "target",
+     "table_mm": [
+      248.7,
+      98.7
+     ],
+     "pixel": [
+      373.6,
+      259.5
+     ],
+     "yaw_deg": 204.2
+    }
+   ],
+   "arm_order": [
+    "B",
+    "C-Q"
+   ]
+  },
+  {
+   "layout_id": "P-32",
+   "set": "pilot",
+   "condition": "G3",
+   "image": "layouts/img/P-32.jpg",
+   "instruction": "put the blue B in the yellow bowl",
+   "target": "blue_b",
+   "container": "yellow_bowl",
+   "new_container": "yellow_bowl",
+   "replaces": "pink_tumbler",
+   "rims": {
+    "mug": [
+     521.0,
+     250.5,
+     22.3,
+     19.8
+    ],
+    "yellow_bowl": [
+     254.0,
+     312.9,
+     43.8,
+     45.2
+    ]
+   },
+   "pieces": [
+    {
+     "id": "blue_b",
+     "role": "target",
+     "table_mm": [
+      264.1,
+      62.5
+     ],
+     "pixel": [
+      400.7,
+      255.9
+     ],
+     "yaw_deg": 283.0
+    }
+   ],
+   "arm_order": [
+    "C-Q",
+    "B"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "pink_cylinder",
+ "kind": "piece",
+ "phrase": "the pink cylinder",
+ "ppm": 6,
+ "patch_px": 317,
+ "extent_mm": 47.8,
+ "box_mm": [
+  46.4,
+  28.6
+ ],
+ "captured_at_mm": [
+  338.0,
+  -24.9
+ ],
+ "captured": "2026-12-08 08:02",
+ "photo": "calib/study2_candidates.jpg"
+}

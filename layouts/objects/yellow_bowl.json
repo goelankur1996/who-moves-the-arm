@@ -1,0 +1,19 @@
+{
+ "name": "yellow_bowl",
+ "kind": "container",
+ "phrase": "the yellow bowl",
+ "mark": "pink_tumbler",
+ "rim": [
+  254.0,
+  312.9,
+  43.8,
+  45.2
+ ],
+ "rim_angle_deg": 77.0,
+ "moved_from_px": [
+  239.4,
+  242.8
+ ],
+ "scale": 1.23,
+ "photo": "calib/study2_candidates.jpg"
+}

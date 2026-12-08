@@ -1,0 +1,18 @@
+{
+ "name": "red_block",
+ "kind": "piece",
+ "phrase": "the red block",
+ "ppm": 6,
+ "patch_px": 203,
+ "extent_mm": 30.6,
+ "box_mm": [
+  20.3,
+  28.7
+ ],
+ "captured_at_mm": [
+  188.8,
+  11.8
+ ],
+ "captured": "2026-12-08 08:02",
+ "photo": "calib/study2_candidates.jpg"
+}
