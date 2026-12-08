@@ -45,6 +45,27 @@ SHAPES = {
     "teal_triangle": ("triangle", 30, (160, 160, 30)),
 }
 
+# New objects and containers for Study 2 (its own preregistration, PREREG_STUDY2.md): photographed with scripts/capture_object.py,
+# one <name>.json (+ pictures) each in layouts/objects/. Pieces are drawn from their photo, mapped onto
+# the table plane; a new container replaces one of the two usual ones on its mark.
+CATALOG_DIR = "layouts/objects"
+
+
+def catalog():
+    out = {}
+    if os.path.isdir(CATALOG_DIR):
+        for f in sorted(os.listdir(CATALOG_DIR)):
+            if f.endswith(".json"):
+                d = json.load(open(os.path.join(CATALOG_DIR, f)))
+                out[d["name"]] = d
+    return out
+
+
+def phrase(obj):
+    """How an instruction names an object: the training and held-out set, else the catalog."""
+    return NAMES[obj] if obj in NAMES else catalog()[obj]["phrase"]
+
+
 # Container marks: pixel centres in the scene camera, measured on the base frame (26 Nov).
 # Tumbler: centre of the rim. Mug: centre of the orange base.
 CONTAINER_PX = {"pink_tumbler": (254, 313), "mug": (501, 269)}
@@ -220,7 +241,14 @@ def piece_patch(obj, ppm=6):
 
 
 def draw_piece(img, geo, piece, ppm=6):
-    mask, size_mm = piece_patch(piece["id"], ppm)
+    sprite = None
+    if piece["id"] in SHAPES:
+        mask, size_mm = piece_patch(piece["id"], ppm)
+    else:  # a photographed object: its top-down picture, at its own ppm
+        rgba = cv2.imread(os.path.join(CATALOG_DIR, piece["id"] + ".png"), cv2.IMREAD_UNCHANGED)
+        assert rgba is not None, f"no picture for {piece['id']} in {CATALOG_DIR}"
+        ppm = catalog()[piece["id"]]["ppm"]
+        sprite, mask = rgba[..., :3], rgba[..., 3]
     S = mask.shape[0]
     yaw = np.radians(piece["yaw_deg"])
     R = np.array([[np.cos(yaw), -np.sin(yaw)], [np.sin(yaw), np.cos(yaw)]])
@@ -232,19 +260,41 @@ def draw_piece(img, geo, piece, ppm=6):
     M = geo.Hinv @ A
     h, w = img.shape[:2]
     warped = cv2.warpPerspective(mask, M, (w, h), flags=cv2.INTER_LINEAR) > 127
-    colour = SHAPES[piece["id"]][2]
-    img[warped] = colour
+    if sprite is None:
+        img[warped] = SHAPES[piece["id"]][2]
+    else:
+        img[warped] = cv2.warpPerspective(sprite, M, (w, h), flags=cv2.INTER_LINEAR)[warped]
     edge = cv2.morphologyEx(warped.astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0
     img[edge] = (40, 40, 40)
     u, v = np.int32(piece["pixel"])
-    label = piece["id"].replace("_", " ") + (" *" if piece["role"] == "target" else "")
+    label = piece["id"].replace("_", " ") + (f" {piece['instance']}" if "instance" in piece else "") \
+        + (" *" if piece["role"] == "target" else "")
     cv2.putText(img, label, (u - 30, v + 32), cv2.FONT_HERSHEY_SIMPLEX, 0.38, (40, 40, 40), 1, cv2.LINE_AA)
 
 
-def render(geo, layout):
+def base_for(geo, layout):
+    """The base frame for a layout: with a new container, its photo replaces the region of its mark."""
     img = geo.base.copy()
+    nc = layout.get("new_container")
+    if nc:
+        empty = cv2.imread(os.path.join(CATALOG_DIR, nc + "_empty.jpg"))
+        scene = cv2.imread(os.path.join(CATALOG_DIR, nc + "_scene.jpg"))
+        u, v = CONTAINER_PX[catalog()[nc]["mark"]]
+        near = np.zeros(img.shape[:2], np.uint8)
+        cv2.circle(near, (u, v), 120, 1, -1)
+        changed = ((cv2.absdiff(img, empty).max(axis=2) > 40) | (cv2.absdiff(empty, scene).max(axis=2) > 40)) & (near > 0)
+        changed = cv2.dilate(changed.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+        img[changed] = scene[changed]
+    return img
+
+
+def render(geo, layout):
+    img = base_for(geo, layout)
     for k, (u, v) in CONTAINER_PX.items():
         cv2.drawMarker(img, (u, v), (160, 80, 0), cv2.MARKER_CROSS, 14, 1)
+    if layout.get("new_container"):
+        u, v, a, b = layout["rims"][layout["new_container"]]
+        cv2.ellipse(img, (round(u), round(v)), (round(a), round(b)), 0, 0, 360, (160, 80, 0), 1, cv2.LINE_AA)
     for p in layout["pieces"]:
         draw_piece(img, geo, p)
     cv2.rectangle(img, (0, 0), (img.shape[1], 26), (255, 255, 255), -1)

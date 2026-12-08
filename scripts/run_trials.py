@@ -492,10 +492,10 @@ class VideoWriter:
 
 # ---------------------------------------------------------------- phases
 
-def ghost(live, ref, cs, w):
+def ghost(live, ref, cs, w, rims=RIMS):
     view = cv2.addWeighted(ref, w, live, 1 - w, 0)
     cv2.drawContours(view, cs, -1, BLUE, 1, cv2.LINE_AA)
-    for u, v, a, b in RIMS.values():
+    for u, v, a, b in rims.values():
         cv2.ellipse(view, (round(u), round(v)), (round(a), round(b)), 0, 0, 360, BLUE, 1, cv2.LINE_AA)
     return view
 
@@ -513,7 +513,7 @@ def place(win, robot, L, arm, k, n, base):
         p = win.panel(f"{arm}  |  {L['layout_id']}  |  trial {k} of {n}", "Place the layout",
                       lines=[(t, 0.75, BLACK, 2) for t in wrap(L["instruction"], 24)] + [("", 0.4, GREY, 1)] + warn,
                       footer="space start   a blend   s skip   q quit")
-        key = win.show(ghost(obs["scene"], ref, cs, w), p) & 0xFF
+        key = win.show(ghost(obs["scene"], ref, cs, w, L.get("rims", RIMS)), p) & 0xFF
         if key == ord(" "):
             return "start"
         if key == ord("a"):
@@ -701,6 +701,7 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--smoke", action="store_true", help="the 5 smoke layouts (layouts/smoke.json, set 'smoke'; retired ones are skipped)")
     g.add_argument("--eval", action="store_true", help="the 30 evaluation layouts, scored")
+    g.add_argument("--study2", action="store_true", help="Study 2's layouts (layouts/study2.json), scored as kind 'study2'")
     g.add_argument("--layouts", help="comma-separated layout ids (kind 'dev': not part of any result)")
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
     ap.add_argument("--scale", type=float, default=1.4, help="window size")
@@ -722,16 +723,18 @@ def main():
         kind, layouts = "smoke", [L for L in json.load(open("layouts/smoke.json"))["layouts"] if L["set"] == "smoke"]
     else:
         every = {L["layout_id"]: L for L in main_layouts["layouts"]}
-        for extra in ("layouts/smoke.json", "layouts/same_spot.json"):  # dev runs may use these too
+        for extra in ("layouts/smoke.json", "layouts/same_spot.json", "layouts/pilot.json", "layouts/study2.json"):  # dev runs may use these too
             if os.path.exists(extra):
                 every.update({L["layout_id"]: L for L in json.load(open(extra))["layouts"]})
         if args.eval:
             kind, layouts = "scored", [L for L in main_layouts["layouts"] if L["set"] == "eval"]
+        elif args.study2:
+            kind, layouts = "study2", [L for L in json.load(open("layouts/study2.json"))["layouts"] if L["set"] == "study2"]
         else:
             kind, layouts = "dev", [every[x.strip()] for x in args.layouts.split(",")]
     # arms added after the preregistration (C-Q) are not in a layout's arm_order: they run after the others
     plan = [(L, a) for L in layouts for a in ((L["arm_order"] + [x for x in arms if x not in L["arm_order"]])
-                                              if args.eval else arms) if a in arms]
+                                              if (args.eval or args.study2) else arms) if a in arms]
     have = {(r["layout_id"], r["arm"]) for r in done_trials()
             if r["kind"] == kind and r["checkpoint"] == str(steps[r["arm"]] if r["arm"] in steps else "") and r["void"] != "True"
             and r.get("model_repo") == ARMS.get(r["arm"], {}).get("repo")}  # rows of the first models (no model_repo) never count
