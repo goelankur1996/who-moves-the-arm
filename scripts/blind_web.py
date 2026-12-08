@@ -9,6 +9,7 @@ never published; do not open it before the reveal.
     python3 scripts/blind_web.py prepare   # ids, order, key.json (never published), items.json
     python3 scripts/blind_web.py encode    # repeat until 'all done': v/<id>.mp4, f/<id>.jpg
     python3 scripts/blind_web.py reveal scores.json   # after scoring: results/blind_rescore.csv
+    add --study2 to any step for Study 2 (B and C-Q; runs/blind_web_s2/, results/blind_rescore_study2.csv)
 
 Each video: the scene camera (480x360, as the policy saw it) above the wrist camera (320x240),
 12 fps, H.264. f/<id>.jpg is the last scene frame at full size, for judging where the piece ended.
@@ -28,11 +29,17 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 from arm_c import marks as M  # noqa: E402
 
-OUT = REPO / "runs" / "blind_web"
-ARMS = ("B", "C", "C-ACT", "C-Q")
-# E3-03 / C-Q: attempt 1 voided (sticky gripper fingers), attempt 2 is the scored trial (agreed 8 Dec);
-# attempt 3 should not have been run.
-SCORED_ATTEMPT = {("E3-03", "C-Q"): "scored_C-Q_E3-03_ck14k_2"}
+# Study 1 (default) and Study 2 (--study2). B's copies get the rings of the ringed arm on the same layout.
+SETS = {
+    "study1": {"out": "blind_web", "kind": "scored", "arms": ("B", "C", "C-ACT", "C-Q"), "ring_arm": "C",
+               # E3-03 / C-Q: attempt 1 voided (sticky fingers), attempt 2 scored (agreed 8 Dec); attempt 3 not to run
+               "override": {("E3-03", "C-Q"): "scored_C-Q_E3-03_ck14k_2"}},
+    "study2": {"out": "blind_web_s2", "kind": "study2", "arms": ("B", "C-Q"), "ring_arm": "C-Q", "override": {}},
+}
+CFG = SETS["study2" if "--study2" in sys.argv else "study1"]
+OUT = REPO / "runs" / CFG["out"]
+ARMS = CFG["arms"]
+SCORED_ATTEMPT = CFG["override"]
 FPS_OUT, STEP = 12, None
 
 
@@ -41,7 +48,7 @@ def trials():
     by_id = {r["trial_id"]: r for r in rows}
     pick = {}
     for r in rows:
-        if r["kind"] != "scored" or r["arm"] not in ARMS or not r.get("model_repo", "").endswith("_r2"):
+        if r["kind"] != CFG["kind"] or r["arm"] not in ARMS or not r.get("model_repo", "").endswith("_r2"):
             continue
         k = (r["layout_id"], r["arm"])
         if k in SCORED_ATTEMPT:
@@ -112,7 +119,7 @@ def encode_some(budget_s=140):
     live = {r["trial_id"]: r for r in csv.DictReader(open(REPO / "results" / "trials.csv"))}
     pick = trials()
     rings = {L: {"grasp": json.loads(r["marks_grasp"]), "release": json.loads(r["marks_release"])}
-             for (L, a), r in pick.items() if a == "C"}
+             for (L, a), r in pick.items() if a == CFG["ring_arm"]}
     for it in plan:
         if "seconds" in it:
             continue
@@ -135,10 +142,11 @@ def reveal(scores_path):
     for bid, tid in key.items():
         s, r = scores.get(bid, {}), live[tid]
         rows.append({"blind_id": bid, "trial_id": tid, "arm": r["arm"], "layout_id": r["layout_id"],
-                     "condition": r["condition"], "live_progress": r["progress"], "live_reason": r["reason"],
+                     "condition": r["condition"], "live_first": r.get("first_choice", ""), "blind_first": s.get("first", ""),
+                     "live_progress": r["progress"], "live_reason": r["reason"],
                      "blind_progress": s.get("progress", ""), "blind_reason": s.get("reason", ""),
                      "blind_note": s.get("note", ""), "blind_success": s.get("progress") == 4 if s else ""})
-    dst = REPO / "results" / "blind_rescore.csv"
+    dst = REPO / "results" / ("blind_rescore_study2.csv" if CFG["kind"] == "study2" else "blind_rescore.csv")
     with open(dst, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader(); w.writerows(rows)
