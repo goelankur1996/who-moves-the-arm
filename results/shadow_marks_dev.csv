@@ -1,0 +1,13 @@
+trial_id,layout_id,condition,instruction,supervisor,grasp,release,piece_right,piece_px,piece_in_ring,cont_right,cont_px,cont_in_ring,arm_progress,arm_reason
+dev_C-Q_P-11_ck14k_1,P-11,G1,put the yellow A in the pink tumbler,qwen,"[418.6, 234.7]","[254.7, 315.8]",True,6.4,True,True,2.9,True,4,
+dev_C-Q_P-11_ck14k_1,P-11,G1,put the yellow A in the pink tumbler,claude,"[421.0, 241.0]","[256.0, 316.0]",True,2.9,True,True,3.0,True,4,
+dev_C-Q_P-12_ck14k_1,P-12,G1,put the pink cylinder in the mug,qwen,"[391.7, 287.5]","[521.6, 258.2]",True,6.9,True,True,7.7,True,3,timeout
+dev_C-Q_P-12_ck14k_1,P-12,G1,put the pink cylinder in the mug,claude,"[395.0, 287.0]","[520.0, 250.0]",True,5.2,True,True,1.1,True,3,timeout
+dev_C-Q_P-21_ck14k_1,P-21,G2,put the left blue B in the pink tumbler,qwen,"[305.9, 266.9]","[252.2, 316.8]",True,2.4,True,True,5.1,True,1,froze
+dev_C-Q_P-21_ck14k_1,P-21,G2,put the left blue B in the pink tumbler,claude,"[311.0, 265.0]","[253.0, 318.0]",True,5.8,True,True,5.6,True,1,froze
+dev_C-Q_P-22_ck14k_1,P-22,G2,put the right green D in the mug,qwen,"[440.3, 252.0]","[521.6, 252.0]",True,4.3,True,True,1.6,True,4,
+dev_C-Q_P-22_ck14k_1,P-22,G2,put the right green D in the mug,claude,"[441.0, 257.0]","[520.0, 249.0]",True,0.9,True,True,1.8,True,4,
+dev_C-Q_P-31_ck14k_1,P-31,G3,put the orange cube in the yellow bowl,qwen,"[370.6, 258.2]","[254.7, 310.6]",True,3.3,True,True,2.4,True,0,timeout
+dev_C-Q_P-31_ck14k_1,P-31,G3,put the orange cube in the yellow bowl,claude,"[373.0, 261.0]","[253.0, 310.0]",True,1.6,True,True,3.1,True,0,timeout
+dev_C-Q_P-32_ck14k_1,P-32,G3,put the blue B in the yellow bowl,qwen,"[395.5, 253.4]","[247.7, 310.6]",True,5.8,True,True,6.7,True,2,timeout
+dev_C-Q_P-32_ck14k_1,P-32,G3,put the blue B in the yellow bowl,claude,"[399.0, 256.0]","[253.0, 309.0]",True,1.7,True,True,4.0,True,2,timeout

@@ -119,11 +119,15 @@ REASONS = {
         ("rim", "Dropped on the rim", "or bounced out"), FROZE, TIMEOUT, OTHER],
 }
 FAILED_STEP = {0: "reach", 1: "grasp", 2: "transport", 3: "release"}
+# Study 2 (G1, G2): which object the gripper went for first, before anything else (PREREG_STUDY2, right choice)
+FIRST = [("asked", "The one asked for", "its first approach was to the asked object"),
+         ("other", "Another object", "its first approach was to a different object"),
+         ("none", "None", "never went for any object")]
 FIELDS = ["trial_id", "kind", "arm", "checkpoint", "model_on", "layout_id", "condition", "instruction", "void",
           "success", "progress", "reason", "failed_step", "note", "duration_s", "ended_by",
           "marks_grasp", "marks_release", "marks_attempts", "marks_latency_s",
           "infer_ms_median", "infer_ms_max", "chunks", "skipped_median", "stall_ticks", "stall_ms_total",
-          "late_ticks", "ticks", "started_at", "start_dev", "model_repo", "marks_model"]
+          "late_ticks", "ticks", "started_at", "start_dev", "model_repo", "marks_model", "first_choice"]
 
 # ---------------------------------------------------------------- look
 W_LIVE, W_PANEL, H = 640, 420, 480
@@ -625,19 +629,29 @@ def run(win, robot, pol, L, head, features, api, folder, state, opts):
     return info, start, view
 
 
-def score(win, head, final, info):
-    """The three scoring screens. Returns (progress, reason, note)."""
+def score(win, head, final, info, ask_first=False):
+    """The scoring screens. Returns (progress, reason, note, first_choice); first_choice is '' unless
+    ask_first (Study 2's G1 and G2 layouts), when it is asked first."""
+    first = ""
     if info.get("ended_by") == "no_marks":
         prog, reason, note = 0, "no_marks", info.get("note", "")
-        stage = 2
+        stage, first = 2, ("none" if ask_first else "")
     else:
-        prog, reason, note, stage = None, None, "", 0
+        prog, reason, note, stage = None, None, "", (-1 if ask_first else 0)
     while True:
-        if stage == 0:
+        if stage == -1:
+            p = win.panel(head, "What did it go for first?", "its first approach, whatever came later", FIRST,
+                          sel=first or None, footer="press a key or click")
+            key = win.show(final, p, 0) & 0xFF
+            if ord("1") <= key < ord("1") + len(FIRST):
+                first, stage = FIRST[key - ord("1")][0], 0
+        elif stage == 0:
             p = win.panel(head, "How far did it get?", "the furthest step it reached", PROGRESS_OPTS,
                           sel=None if prog is None else str(prog), footer="press a key or click")
             key = win.show(final, p, 0) & 0xFF
-            if ord("0") <= key <= ord("4"):
+            if key in (8, 127) and ask_first:
+                stage = -1
+            elif ord("0") <= key <= ord("4"):
                 prog = key - ord("0")
                 stage, reason = (2, None) if prog == 4 else (1, None)
         elif stage == 1:
@@ -654,7 +668,8 @@ def score(win, head, final, info):
                 stage = 2
         else:
             label = dict((r[0], r[1]) for rs in REASONS.values() for r in rs).get(reason, reason or "-")
-            kv = [("Progress", f"{prog}  {PROGRESS[prog][1].split('  =')[0]}"), ("Success", "yes" if prog == 4 else "no")]
+            kv = ([("First went for", dict((k, l) for k, l, _ in FIRST)[first])] if first else []) + \
+                [("Progress", f"{prog}  {PROGRESS[prog][1].split('  =')[0]}"), ("Success", "yes" if prog == 4 else "no")]
             if prog < 4:
                 kv.append(("Went wrong", "no marks from Claude" if reason == "no_marks" else label))
             if note:
@@ -662,7 +677,7 @@ def score(win, head, final, info):
             p = win.panel(head, "Save this score?", kv=kv, footer="Enter: save and next   |   Backspace: change")
             key = win.show(final, p, 0) & 0xFF
             if key in (13, 10):
-                return prog, reason or "", note
+                return prog, reason or "", note, first
             if key in (8, 127) and reason != "no_marks":
                 stage = 0 if prog == 4 else 1
 
@@ -784,9 +799,10 @@ def main():
                 append(row)
                 print(f"{trial_id}: void; it will be run again")
                 continue  # same (layout, arm) again
-            prog, reason, note = score(win, head, final, info)
+            prog, reason, note, first = score(win, head, final, info, ask_first=L.get("condition") in ("G1", "G2"))
             step = "" if prog == 4 else {"wrong_piece": "perception", "froze": "freeze", "no_marks": "perception"}.get(reason, FAILED_STEP[prog])
-            row.update(success=prog == 4, progress=prog, reason=reason, failed_step=step, note=note or info.get("note", ""))
+            row.update(success=prog == 4, progress=prog, reason=reason, failed_step=step, note=note or info.get("note", ""),
+                       first_choice=first)
             append(row)
             json.dump(row, open(folder / "summary.json", "w"), indent=1, default=str)
             print(f"{trial_id}: progress {prog}{' (success)' if prog == 4 else ', ' + reason}"

@@ -56,7 +56,7 @@
   "config": {
    "seed": 20261208,
    "pilot_seed": 20261209,
-   "n": 10,
+   "n": 15,
    "pilot_per_condition": 2,
    "band_mm": [
     200,
@@ -73,7 +73,8 @@
      "orange_cube",
      "blue_b",
      "green_d"
-    ]
+    ],
+    "n_distractors": 2
    },
    "G2": {
     "objects": [
@@ -97,7 +98,11 @@
      "green_d"
     ]
    },
-   "note": "objects chosen 8 Dec from calib/study2_candidates.jpg (see study2_keep_away_v1.png); cut out by scripts/extract_objects.py"
+   "note": "objects chosen 8 Dec from calib/study2_candidates.jpg (see study2_keep_away_v1.png); cut out by scripts/extract_objects.py; after the pilot (8 Dec): G1 and G2 only, 15 each, G1 with two distractors",
+   "conditions": [
+    "G1",
+    "G2"
+   ]
   },
   "band_mm": [
    200,
@@ -108,472 +113,41 @@
  },
  "layouts": [
   {
-   "layout_id": "G1-08",
-   "set": "study2",
-   "condition": "G1",
-   "image": "layouts/img/G1-08.jpg",
-   "instruction": "put the red block in the pink tumbler",
-   "target": "red_block",
-   "container": "pink_tumbler",
-   "pieces": [
-    {
-     "id": "red_block",
-     "role": "target",
-     "table_mm": [
-      238.8,
-      -1.0
-     ],
-     "pixel": [
-      443.3,
-      277.7
-     ],
-     "yaw_deg": 27.2
-    },
-    {
-     "id": "blue_b",
-     "role": "distractor",
-     "table_mm": [
-      271.4,
-      100.8
-     ],
-     "pixel": [
-      375.9,
-      247.7
-     ],
-     "yaw_deg": 181.8
-    }
-   ],
-   "arm_order": [
-    "B",
-    "C-Q"
-   ]
-  },
-  {
-   "layout_id": "G1-07",
-   "set": "study2",
-   "condition": "G1",
-   "image": "layouts/img/G1-07.jpg",
-   "instruction": "put the black cap in the mug",
-   "target": "black_cap",
-   "container": "mug",
-   "pieces": [
-    {
-     "id": "black_cap",
-     "role": "target",
-     "table_mm": [
-      223.1,
-      83.9
-     ],
-     "pixel": [
-      379.5,
-      275.1
-     ],
-     "yaw_deg": 15.6
-    },
-    {
-     "id": "blue_b",
-     "role": "distractor",
-     "table_mm": [
-      271.5,
-      15.3
-     ],
-     "pixel": [
-      434.7,
-      257.8
-     ],
-     "yaw_deg": 4.2
-    }
-   ],
-   "arm_order": [
-    "C-Q",
-    "B"
-   ]
-  },
-  {
-   "layout_id": "G2-02",
+   "layout_id": "G2-10",
    "set": "study2",
    "condition": "G2",
-   "image": "layouts/img/G2-02.jpg",
-   "instruction": "put the right green D in the mug",
-   "target": "green_d",
+   "image": "layouts/img/G2-10.jpg",
+   "instruction": "put the right blue B in the mug",
+   "target": "blue_b",
    "container": "mug",
    "rule": "rightmost",
    "pieces": [
     {
-     "id": "green_d",
-     "role": "target",
-     "table_mm": [
-      289.9,
-      26.0
-     ],
-     "pixel": [
-      429.2,
-      247.1
-     ],
-     "yaw_deg": 293.2,
-     "instance": 1
-    },
-    {
-     "id": "green_d",
-     "role": "distractor",
-     "table_mm": [
-      182.1,
-      91.2
-     ],
-     "pixel": [
-      367.0,
-      297.8
-     ],
-     "yaw_deg": 358.4,
-     "instance": 2
-    }
-   ],
-   "arm_order": [
-    "B",
-    "C-Q"
-   ]
-  },
-  {
-   "layout_id": "G3-06",
-   "set": "study2",
-   "condition": "G3",
-   "image": "layouts/img/G3-06.jpg",
-   "instruction": "put the green D in the yellow bowl",
-   "target": "green_d",
-   "container": "yellow_bowl",
-   "new_container": "yellow_bowl",
-   "replaces": "pink_tumbler",
-   "rims": {
-    "mug": [
-     521.0,
-     250.5,
-     22.3,
-     19.8
-    ],
-    "yellow_bowl": [
-     254.0,
-     312.9,
-     43.8,
-     45.2
-    ]
-   },
-   "pieces": [
-    {
-     "id": "green_d",
-     "role": "target",
-     "table_mm": [
-      246.0,
-      104.5
-     ],
-     "pixel": [
-      369.2,
-      260.2
-     ],
-     "yaw_deg": 309.0
-    }
-   ],
-   "arm_order": [
-    "C-Q",
-    "B"
-   ]
-  },
-  {
-   "layout_id": "G1-10",
-   "set": "study2",
-   "condition": "G1",
-   "image": "layouts/img/G1-10.jpg",
-   "instruction": "put the pink cylinder in the mug",
-   "target": "pink_cylinder",
-   "container": "mug",
-   "pieces": [
-    {
-     "id": "pink_cylinder",
-     "role": "target",
-     "table_mm": [
-      259.1,
-      149.9
-     ],
-     "pixel": [
-      341.7,
-      248.2
-     ],
-     "yaw_deg": 316.7
-    },
-    {
-     "id": "green_d",
-     "role": "distractor",
-     "table_mm": [
-      313.7,
-      11.4
-     ],
-     "pixel": [
-      441.7,
-      237.0
-     ],
-     "yaw_deg": 0.7
-    }
-   ],
-   "arm_order": [
-    "B",
-    "C-Q"
-   ]
-  },
-  {
-   "layout_id": "G3-02",
-   "set": "study2",
-   "condition": "G3",
-   "image": "layouts/img/G3-02.jpg",
-   "instruction": "put the blue B in the yellow bowl",
-   "target": "blue_b",
-   "container": "yellow_bowl",
-   "new_container": "yellow_bowl",
-   "replaces": "pink_tumbler",
-   "rims": {
-    "mug": [
-     521.0,
-     250.5,
-     22.3,
-     19.8
-    ],
-    "yellow_bowl": [
-     254.0,
-     312.9,
-     43.8,
-     45.2
-    ]
-   },
-   "pieces": [
-    {
      "id": "blue_b",
      "role": "target",
      "table_mm": [
-      209.0,
-      13.1
+      246.3,
+      73.2
      ],
      "pixel": [
-      429.4,
-      293.2
+      390.7,
+      263.8
      ],
-     "yaw_deg": 170.1
-    }
-   ],
-   "arm_order": [
-    "C-Q",
-    "B"
-   ]
-  },
-  {
-   "layout_id": "G2-06",
-   "set": "study2",
-   "condition": "G2",
-   "image": "layouts/img/G2-06.jpg",
-   "instruction": "put the right orange cube in the mug",
-   "target": "orange_cube",
-   "container": "mug",
-   "rule": "rightmost",
-   "pieces": [
-    {
-     "id": "orange_cube",
-     "role": "target",
-     "table_mm": [
-      310.3,
-      9.1
-     ],
-     "pixel": [
-      442.9,
-      238.9
-     ],
-     "yaw_deg": 21.3,
-     "instance": 1
-    },
-    {
-     "id": "orange_cube",
-     "role": "distractor",
-     "table_mm": [
-      280.3,
-      98.9
-     ],
-     "pixel": [
-      378.6,
-      243.6
-     ],
-     "yaw_deg": 46.6,
-     "instance": 2
-    }
-   ],
-   "arm_order": [
-    "B",
-    "C-Q"
-   ]
-  },
-  {
-   "layout_id": "G3-09",
-   "set": "study2",
-   "condition": "G3",
-   "image": "layouts/img/G3-09.jpg",
-   "instruction": "put the green D in the yellow bowl",
-   "target": "green_d",
-   "container": "yellow_bowl",
-   "new_container": "yellow_bowl",
-   "replaces": "pink_tumbler",
-   "rims": {
-    "mug": [
-     521.0,
-     250.5,
-     22.3,
-     19.8
-    ],
-    "yellow_bowl": [
-     254.0,
-     312.9,
-     43.8,
-     45.2
-    ]
-   },
-   "pieces": [
-    {
-     "id": "green_d",
-     "role": "target",
-     "table_mm": [
-      260.2,
-      148.1
-     ],
-     "pixel": [
-      343.1,
-      247.8
-     ],
-     "yaw_deg": 292.3
-    }
-   ],
-   "arm_order": [
-    "C-Q",
-    "B"
-   ]
-  },
-  {
-   "layout_id": "G2-09",
-   "set": "study2",
-   "condition": "G2",
-   "image": "layouts/img/G2-09.jpg",
-   "instruction": "put the left orange cube in the pink tumbler",
-   "target": "orange_cube",
-   "container": "pink_tumbler",
-   "rule": "leftmost",
-   "pieces": [
-    {
-     "id": "orange_cube",
-     "role": "target",
-     "table_mm": [
-      218.5,
-      125.1
-     ],
-     "pixel": [
-      350.1,
-      272.2
-     ],
-     "yaw_deg": 270.5,
-     "instance": 1
-    },
-    {
-     "id": "orange_cube",
-     "role": "distractor",
-     "table_mm": [
-      237.2,
-      54.7
-     ],
-     "pixel": [
-      402.4,
-      271.2
-     ],
-     "yaw_deg": 83.4,
-     "instance": 2
-    }
-   ],
-   "arm_order": [
-    "B",
-    "C-Q"
-   ]
-  },
-  {
-   "layout_id": "G2-01",
-   "set": "study2",
-   "condition": "G2",
-   "image": "layouts/img/G2-01.jpg",
-   "instruction": "put the left blue B in the pink tumbler",
-   "target": "blue_b",
-   "container": "pink_tumbler",
-   "rule": "leftmost",
-   "pieces": [
-    {
-     "id": "blue_b",
-     "role": "target",
-     "table_mm": [
-      179.1,
-      156.3
-     ],
-     "pixel": [
-      320.2,
-      290.1
-     ],
-     "yaw_deg": 106.8,
+     "yaw_deg": 214.4,
      "instance": 1
     },
     {
      "id": "blue_b",
      "role": "distractor",
      "table_mm": [
-      280.6,
-      38.0
+      213.6,
+      182.4
      ],
      "pixel": [
-      419.8,
-      250.4
+      310.9,
+      267.5
      ],
-     "yaw_deg": 132.7,
-     "instance": 2
-    }
-   ],
-   "arm_order": [
-    "C-Q",
-    "B"
-   ]
-  },
-  {
-   "layout_id": "G2-07",
-   "set": "study2",
-   "condition": "G2",
-   "image": "layouts/img/G2-07.jpg",
-   "instruction": "put the blue B nearest the mug in the pink tumbler",
-   "target": "blue_b",
-   "container": "pink_tumbler",
-   "rule": "nearest_mug",
-   "pieces": [
-    {
-     "id": "blue_b",
-     "role": "target",
-     "table_mm": [
-      226.5,
-      5.0
-     ],
-     "pixel": [
-      437.5,
-      284.0
-     ],
-     "yaw_deg": 52.1,
-     "instance": 1
-    },
-    {
-     "id": "blue_b",
-     "role": "distractor",
-     "table_mm": [
-      251.1,
-      113.8
-     ],
-     "pixel": [
-      363.8,
-      256.4
-     ],
-     "yaw_deg": 63.1,
+     "yaw_deg": 217.2,
      "instance": 2
     }
    ],
@@ -596,28 +170,28 @@
      "id": "orange_cube",
      "role": "target",
      "table_mm": [
-      310.4,
-      34.4
+      285.6,
+      77.5
      ],
      "pixel": [
-      425.6,
-      236.1
+      393.6,
+      243.4
      ],
-     "yaw_deg": 151.0,
+     "yaw_deg": 272.8,
      "instance": 1
     },
     {
      "id": "orange_cube",
      "role": "distractor",
      "table_mm": [
-      175.2,
-      132.3
+      202.8,
+      113.0
      ],
      "pixel": [
-      336.0,
-      295.8
+      355.4,
+      282.5
      ],
-     "yaw_deg": 266.7,
+     "yaw_deg": 217.1,
      "instance": 2
     }
    ],
@@ -627,42 +201,52 @@
    ]
   },
   {
-   "layout_id": "G3-10",
+   "layout_id": "G1-12",
    "set": "study2",
-   "condition": "G3",
-   "image": "layouts/img/G3-10.jpg",
-   "instruction": "put the orange cube in the yellow bowl",
-   "target": "orange_cube",
-   "container": "yellow_bowl",
-   "new_container": "yellow_bowl",
-   "replaces": "pink_tumbler",
-   "rims": {
-    "mug": [
-     521.0,
-     250.5,
-     22.3,
-     19.8
-    ],
-    "yellow_bowl": [
-     254.0,
-     312.9,
-     43.8,
-     45.2
-    ]
-   },
+   "condition": "G1",
+   "image": "layouts/img/G1-12.jpg",
+   "instruction": "put the red block in the mug",
+   "target": "red_block",
+   "container": "mug",
    "pieces": [
     {
-     "id": "orange_cube",
+     "id": "red_block",
      "role": "target",
      "table_mm": [
-      197.4,
-      63.4
+      243.1,
+      70.8
      ],
      "pixel": [
-      390.0,
-      292.8
+      391.9,
+      265.9
      ],
-     "yaw_deg": 22.4
+     "yaw_deg": 21.4
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      170.8,
+      153.9
+     ],
+     "pixel": [
+      319.9,
+      295.3
+     ],
+     "yaw_deg": 73.7
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      200.6,
+      -1.7
+     ],
+     "pixel": [
+      439.8,
+      300.6
+     ],
+     "yaw_deg": 64.1
     }
    ],
    "arm_order": [
@@ -671,42 +255,42 @@
    ]
   },
   {
-   "layout_id": "G3-04",
+   "layout_id": "G2-04",
    "set": "study2",
-   "condition": "G3",
-   "image": "layouts/img/G3-04.jpg",
-   "instruction": "put the orange cube in the yellow bowl",
-   "target": "orange_cube",
-   "container": "yellow_bowl",
-   "new_container": "yellow_bowl",
-   "replaces": "pink_tumbler",
-   "rims": {
-    "mug": [
-     521.0,
-     250.5,
-     22.3,
-     19.8
-    ],
-    "yellow_bowl": [
-     254.0,
-     312.9,
-     43.8,
-     45.2
-    ]
-   },
+   "condition": "G2",
+   "image": "layouts/img/G2-04.jpg",
+   "instruction": "put the blue B nearest the pink tumbler in the mug",
+   "target": "blue_b",
+   "container": "mug",
+   "rule": "nearest_pink_tumbler",
    "pieces": [
     {
-     "id": "orange_cube",
+     "id": "blue_b",
      "role": "target",
      "table_mm": [
-      293.7,
-      61.8
+      217.4,
+      185.2
      ],
      "pixel": [
-      405.2,
-      241.1
+      309.9,
+      265.1
      ],
-     "yaw_deg": 133.4
+     "yaw_deg": 81.5,
+     "instance": 1
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      211.0,
+      -20.6
+     ],
+     "pixel": [
+      455.7,
+      297.1
+     ],
+     "yaw_deg": 275.2,
+     "instance": 2
     }
    ],
    "arm_order": [
@@ -715,42 +299,42 @@
    ]
   },
   {
-   "layout_id": "G3-01",
+   "layout_id": "G2-14",
    "set": "study2",
-   "condition": "G3",
-   "image": "layouts/img/G3-01.jpg",
-   "instruction": "put the orange cube in the yellow bowl",
-   "target": "orange_cube",
-   "container": "yellow_bowl",
-   "new_container": "yellow_bowl",
-   "replaces": "pink_tumbler",
-   "rims": {
-    "mug": [
-     521.0,
-     250.5,
-     22.3,
-     19.8
-    ],
-    "yellow_bowl": [
-     254.0,
-     312.9,
-     43.8,
-     45.2
-    ]
-   },
+   "condition": "G2",
+   "image": "layouts/img/G2-14.jpg",
+   "instruction": "put the right green D in the mug",
+   "target": "green_d",
+   "container": "mug",
+   "rule": "rightmost",
    "pieces": [
     {
-     "id": "orange_cube",
+     "id": "green_d",
      "role": "target",
      "table_mm": [
-      203.7,
-      98.1
+      245.9,
+      71.4
      ],
      "pixel": [
-      366.0,
-      284.1
+      391.9,
+      264.3
      ],
-     "yaw_deg": 35.6
+     "yaw_deg": 16.7,
+     "instance": 1
+    },
+    {
+     "id": "green_d",
+     "role": "distractor",
+     "table_mm": [
+      215.6,
+      138.8
+     ],
+     "pixel": [
+      340.2,
+      272.0
+     ],
+     "yaw_deg": 249.7,
+     "instance": 2
     }
    ],
    "arm_order": [
@@ -759,47 +343,297 @@
    ]
   },
   {
-   "layout_id": "G3-07",
+   "layout_id": "G2-05",
    "set": "study2",
-   "condition": "G3",
-   "image": "layouts/img/G3-07.jpg",
-   "instruction": "put the orange cube in the yellow bowl",
-   "target": "orange_cube",
-   "container": "yellow_bowl",
-   "new_container": "yellow_bowl",
-   "replaces": "pink_tumbler",
-   "rims": {
-    "mug": [
-     521.0,
-     250.5,
-     22.3,
-     19.8
-    ],
-    "yellow_bowl": [
-     254.0,
-     312.9,
-     43.8,
-     45.2
-    ]
-   },
+   "condition": "G2",
+   "image": "layouts/img/G2-05.jpg",
+   "instruction": "put the left green D in the pink tumbler",
+   "target": "green_d",
+   "container": "pink_tumbler",
+   "rule": "leftmost",
    "pieces": [
     {
-     "id": "orange_cube",
+     "id": "green_d",
      "role": "target",
      "table_mm": [
-      259.7,
-      121.6
+      217.8,
+      143.2
      ],
      "pixel": [
-      360.2,
-      251.1
+      337.7,
+      270.2
      ],
-     "yaw_deg": 286.9
+     "yaw_deg": 55.8,
+     "instance": 1
+    },
+    {
+     "id": "green_d",
+     "role": "distractor",
+     "table_mm": [
+      237.9,
+      74.2
+     ],
+     "pixel": [
+      388.7,
+      268.3
+     ],
+     "yaw_deg": 219.7,
+     "instance": 2
     }
    ],
    "arm_order": [
     "C-Q",
     "B"
+   ]
+  },
+  {
+   "layout_id": "G1-05",
+   "set": "study2",
+   "condition": "G1",
+   "image": "layouts/img/G1-05.jpg",
+   "instruction": "put the yellow A in the mug",
+   "target": "yellow_a",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "yellow_a",
+     "role": "target",
+     "table_mm": [
+      286.7,
+      36.7
+     ],
+     "pixel": [
+      421.4,
+      247.4
+     ],
+     "yaw_deg": 335.0
+    },
+    {
+     "id": "green_d",
+     "role": "distractor",
+     "table_mm": [
+      211.4,
+      90.1
+     ],
+     "pixel": [
+      373.1,
+      280.8
+     ],
+     "yaw_deg": 277.9
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      203.2,
+      180.0
+     ],
+     "pixel": [
+      310.0,
+      273.3
+     ],
+     "yaw_deg": 73.6
+    }
+   ],
+   "arm_order": [
+    "B",
+    "C-Q"
+   ]
+  },
+  {
+   "layout_id": "G1-13",
+   "set": "study2",
+   "condition": "G1",
+   "image": "layouts/img/G1-13.jpg",
+   "instruction": "put the yellow A in the mug",
+   "target": "yellow_a",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "yellow_a",
+     "role": "target",
+     "table_mm": [
+      255.2,
+      112.1
+     ],
+     "pixel": [
+      365.7,
+      254.5
+     ],
+     "yaw_deg": 319.7
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      249.9,
+      34.0
+     ],
+     "pixel": [
+      418.9,
+      266.9
+     ],
+     "yaw_deg": 171.6
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      182.2,
+      142.6
+     ],
+     "pixel": [
+      330.4,
+      290.2
+     ],
+     "yaw_deg": 143.7
+    }
+   ],
+   "arm_order": [
+    "C-Q",
+    "B"
+   ]
+  },
+  {
+   "layout_id": "G1-11",
+   "set": "study2",
+   "condition": "G1",
+   "image": "layouts/img/G1-11.jpg",
+   "instruction": "put the black cap in the pink tumbler",
+   "target": "black_cap",
+   "container": "pink_tumbler",
+   "pieces": [
+    {
+     "id": "black_cap",
+     "role": "target",
+     "table_mm": [
+      150.7,
+      137.8
+     ],
+     "pixel": [
+      326.4,
+      310.0
+     ],
+     "yaw_deg": 78.4
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      267.3,
+      74.1
+     ],
+     "pixel": [
+      393.3,
+      252.9
+     ],
+     "yaw_deg": 135.5
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      310.3,
+      9.1
+     ],
+     "pixel": [
+      442.9,
+      238.9
+     ],
+     "yaw_deg": 21.3
+    }
+   ],
+   "arm_order": [
+    "B",
+    "C-Q"
+   ]
+  },
+  {
+   "layout_id": "G2-09",
+   "set": "study2",
+   "condition": "G2",
+   "image": "layouts/img/G2-09.jpg",
+   "instruction": "put the left orange cube in the pink tumbler",
+   "target": "orange_cube",
+   "container": "pink_tumbler",
+   "rule": "leftmost",
+   "pieces": [
+    {
+     "id": "orange_cube",
+     "role": "target",
+     "table_mm": [
+      232.9,
+      107.3
+     ],
+     "pixel": [
+      365.0,
+      266.7
+     ],
+     "yaw_deg": 187.6,
+     "instance": 1
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      311.8,
+      29.0
+     ],
+     "pixel": [
+      429.5,
+      236.0
+     ],
+     "yaw_deg": 147.7,
+     "instance": 2
+    }
+   ],
+   "arm_order": [
+    "C-Q",
+    "B"
+   ]
+  },
+  {
+   "layout_id": "G2-13",
+   "set": "study2",
+   "condition": "G2",
+   "image": "layouts/img/G2-13.jpg",
+   "instruction": "put the left blue B in the pink tumbler",
+   "target": "blue_b",
+   "container": "pink_tumbler",
+   "rule": "leftmost",
+   "pieces": [
+    {
+     "id": "blue_b",
+     "role": "target",
+     "table_mm": [
+      236.8,
+      190.2
+     ],
+     "pixel": [
+      311.2,
+      254.6
+     ],
+     "yaw_deg": 232.1,
+     "instance": 1
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      275.6,
+      63.7
+     ],
+     "pixel": [
+      401.5,
+      249.9
+     ],
+     "yaw_deg": 305.0,
+     "instance": 2
+    }
+   ],
+   "arm_order": [
+    "B",
+    "C-Q"
    ]
   },
   {
@@ -825,7 +659,7 @@
      "yaw_deg": 244.2
     },
     {
-     "id": "blue_b",
+     "id": "orange_cube",
      "role": "distractor",
      "table_mm": [
       274.7,
@@ -836,47 +670,19 @@
       248.4
      ],
      "yaw_deg": 140.8
-    }
-   ],
-   "arm_order": [
-    "B",
-    "C-Q"
-   ]
-  },
-  {
-   "layout_id": "G1-09",
-   "set": "study2",
-   "condition": "G1",
-   "image": "layouts/img/G1-09.jpg",
-   "instruction": "put the yellow A in the pink tumbler",
-   "target": "yellow_a",
-   "container": "pink_tumbler",
-   "pieces": [
-    {
-     "id": "yellow_a",
-     "role": "target",
-     "table_mm": [
-      221.0,
-      111.2
-     ],
-     "pixel": [
-      360.1,
-      272.6
-     ],
-     "yaw_deg": 296.7
     },
     {
-     "id": "orange_cube",
+     "id": "blue_b",
      "role": "distractor",
      "table_mm": [
-      207.5,
-      37.4
+      204.0,
+      103.9
      ],
      "pixel": [
-      410.9,
-      290.5
+      362.0,
+      283.1
      ],
-     "yaw_deg": 112.1
+     "yaw_deg": 274.9
     }
    ],
    "arm_order": [
@@ -885,42 +691,52 @@
    ]
   },
   {
-   "layout_id": "G3-03",
+   "layout_id": "G1-15",
    "set": "study2",
-   "condition": "G3",
-   "image": "layouts/img/G3-03.jpg",
-   "instruction": "put the green D in the yellow bowl",
-   "target": "green_d",
-   "container": "yellow_bowl",
-   "new_container": "yellow_bowl",
-   "replaces": "pink_tumbler",
-   "rims": {
-    "mug": [
-     521.0,
-     250.5,
-     22.3,
-     19.8
-    ],
-    "yellow_bowl": [
-     254.0,
-     312.9,
-     43.8,
-     45.2
-    ]
-   },
+   "condition": "G1",
+   "image": "layouts/img/G1-15.jpg",
+   "instruction": "put the black cap in the mug",
+   "target": "black_cap",
+   "container": "mug",
    "pieces": [
     {
-     "id": "green_d",
+     "id": "black_cap",
      "role": "target",
      "table_mm": [
-      285.6,
-      77.5
+      282.0,
+      13.8
      ],
      "pixel": [
-      393.6,
-      243.4
+      436.9,
+      252.5
      ],
-     "yaw_deg": 272.8
+     "yaw_deg": 150.6
+    },
+    {
+     "id": "green_d",
+     "role": "distractor",
+     "table_mm": [
+      183.4,
+      95.6
+     ],
+     "pixel": [
+      364.0,
+      296.4
+     ],
+     "yaw_deg": 275.2
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      254.9,
+      170.3
+     ],
+     "pixel": [
+      327.8,
+      247.9
+     ],
+     "yaw_deg": 74.6
     }
    ],
    "arm_order": [
@@ -929,91 +745,47 @@
    ]
   },
   {
-   "layout_id": "G2-10",
+   "layout_id": "G2-07",
    "set": "study2",
    "condition": "G2",
-   "image": "layouts/img/G2-10.jpg",
-   "instruction": "put the right blue B in the mug",
+   "image": "layouts/img/G2-07.jpg",
+   "instruction": "put the blue B nearest the mug in the pink tumbler",
    "target": "blue_b",
-   "container": "mug",
-   "rule": "rightmost",
+   "container": "pink_tumbler",
+   "rule": "nearest_mug",
    "pieces": [
     {
      "id": "blue_b",
      "role": "target",
      "table_mm": [
-      277.0,
-      10.4
+      190.7,
+      100.4
      ],
      "pixel": [
-      438.8,
-      255.5
+      362.0,
+      291.3
      ],
-     "yaw_deg": 209.1,
+     "yaw_deg": 357.2,
      "instance": 1
     },
     {
      "id": "blue_b",
      "role": "distractor",
      "table_mm": [
-      231.0,
-      112.2
+      193.8,
+      175.8
      ],
      "pixel": [
-      361.3,
-      267.1
+      310.5,
+      279.1
      ],
-     "yaw_deg": 250.9,
+     "yaw_deg": 334.2,
      "instance": 2
     }
    ],
    "arm_order": [
     "C-Q",
     "B"
-   ]
-  },
-  {
-   "layout_id": "G3-08",
-   "set": "study2",
-   "condition": "G3",
-   "image": "layouts/img/G3-08.jpg",
-   "instruction": "put the blue B in the yellow bowl",
-   "target": "blue_b",
-   "container": "yellow_bowl",
-   "new_container": "yellow_bowl",
-   "replaces": "pink_tumbler",
-   "rims": {
-    "mug": [
-     521.0,
-     250.5,
-     22.3,
-     19.8
-    ],
-    "yellow_bowl": [
-     254.0,
-     312.9,
-     43.8,
-     45.2
-    ]
-   },
-   "pieces": [
-    {
-     "id": "blue_b",
-     "role": "target",
-     "table_mm": [
-      237.9,
-      74.2
-     ],
-     "pixel": [
-      388.7,
-      268.3
-     ],
-     "yaw_deg": 219.7
-    }
-   ],
-   "arm_order": [
-    "B",
-    "C-Q"
    ]
   },
   {
@@ -1029,27 +801,290 @@
      "id": "red_block",
      "role": "target",
      "table_mm": [
-      234.4,
-      162.4
+      216.0,
+      79.0
      ],
      "pixel": [
-      328.6,
-      259.1
+      381.8,
+      279.7
      ],
-     "yaw_deg": 84.7
+     "yaw_deg": 204.6
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      307.2,
+      82.5
+     ],
+     "pixel": [
+      393.3,
+      232.5
+     ],
+     "yaw_deg": 246.3
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      271.0,
+      148.6
+     ],
+     "pixel": [
+      344.8,
+      242.5
+     ],
+     "yaw_deg": 241.6
+    }
+   ],
+   "arm_order": [
+    "B",
+    "C-Q"
+   ]
+  },
+  {
+   "layout_id": "G1-07",
+   "set": "study2",
+   "condition": "G1",
+   "image": "layouts/img/G1-07.jpg",
+   "instruction": "put the black cap in the mug",
+   "target": "black_cap",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "black_cap",
+     "role": "target",
+     "table_mm": [
+      282.0,
+      107.8
+     ],
+     "pixel": [
+      373.1,
+      241.7
+     ],
+     "yaw_deg": 47.6
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      181.3,
+      133.5
+     ],
+     "pixel": [
+      336.6,
+      292.1
+     ],
+     "yaw_deg": 287.8
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      209.5,
+      34.3
+     ],
+     "pixel": [
+      413.4,
+      289.8
+     ],
+     "yaw_deg": 17.7
+    }
+   ],
+   "arm_order": [
+    "C-Q",
+    "B"
+   ]
+  },
+  {
+   "layout_id": "G2-02",
+   "set": "study2",
+   "condition": "G2",
+   "image": "layouts/img/G2-02.jpg",
+   "instruction": "put the right green D in the mug",
+   "target": "green_d",
+   "container": "mug",
+   "rule": "rightmost",
+   "pieces": [
+    {
+     "id": "green_d",
+     "role": "target",
+     "table_mm": [
+      277.0,
+      10.4
+     ],
+     "pixel": [
+      438.8,
+      255.5
+     ],
+     "yaw_deg": 209.1,
+     "instance": 1
     },
     {
      "id": "green_d",
      "role": "distractor",
      "table_mm": [
-      205.8,
-      43.0
+      231.0,
+      112.2
      ],
      "pixel": [
-      406.4,
-      290.7
+      361.3,
+      267.1
      ],
-     "yaw_deg": 325.9
+     "yaw_deg": 250.9,
+     "instance": 2
+    }
+   ],
+   "arm_order": [
+    "B",
+    "C-Q"
+   ]
+  },
+  {
+   "layout_id": "G2-12",
+   "set": "study2",
+   "condition": "G2",
+   "image": "layouts/img/G2-12.jpg",
+   "instruction": "put the orange cube nearest the pink tumbler in the mug",
+   "target": "orange_cube",
+   "container": "mug",
+   "rule": "nearest_pink_tumbler",
+   "pieces": [
+    {
+     "id": "orange_cube",
+     "role": "target",
+     "table_mm": [
+      169.4,
+      140.1
+     ],
+     "pixel": [
+      329.2,
+      298.2
+     ],
+     "yaw_deg": 137.8,
+     "instance": 1
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      285.7,
+      56.0
+     ],
+     "pixel": [
+      408.1,
+      245.7
+     ],
+     "yaw_deg": 335.7,
+     "instance": 2
+    }
+   ],
+   "arm_order": [
+    "C-Q",
+    "B"
+   ]
+  },
+  {
+   "layout_id": "G1-14",
+   "set": "study2",
+   "condition": "G1",
+   "image": "layouts/img/G1-14.jpg",
+   "instruction": "put the pink cylinder in the pink tumbler",
+   "target": "pink_cylinder",
+   "container": "pink_tumbler",
+   "pieces": [
+    {
+     "id": "pink_cylinder",
+     "role": "target",
+     "table_mm": [
+      290.3,
+      27.6
+     ],
+     "pixel": [
+      428.1,
+      246.7
+     ],
+     "yaw_deg": 250.8
+    },
+    {
+     "id": "green_d",
+     "role": "distractor",
+     "table_mm": [
+      195.3,
+      157.7
+     ],
+     "pixel": [
+      323.0,
+      280.6
+     ],
+     "yaw_deg": 342.5
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      295.0,
+      104.2
+     ],
+     "pixel": [
+      377.5,
+      235.9
+     ],
+     "yaw_deg": 45.6
+    }
+   ],
+   "arm_order": [
+    "B",
+    "C-Q"
+   ]
+  },
+  {
+   "layout_id": "G1-03",
+   "set": "study2",
+   "condition": "G1",
+   "image": "layouts/img/G1-03.jpg",
+   "instruction": "put the black cap in the pink tumbler",
+   "target": "black_cap",
+   "container": "pink_tumbler",
+   "pieces": [
+    {
+     "id": "black_cap",
+     "role": "target",
+     "table_mm": [
+      236.5,
+      143.0
+     ],
+     "pixel": [
+      341.7,
+      260.4
+     ],
+     "yaw_deg": 315.8
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      236.4,
+      50.2
+     ],
+     "pixel": [
+      405.5,
+      272.2
+     ],
+     "yaw_deg": 293.9
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      298.9,
+      11.8
+     ],
+     "pixel": [
+      440.0,
+      244.2
+     ],
+     "yaw_deg": 196.3
     }
    ],
    "arm_order": [
@@ -1071,28 +1106,28 @@
      "id": "green_d",
      "role": "target",
      "table_mm": [
-      278.7,
-      95.7
+      256.3,
+      139.9
      ],
      "pixel": [
-      380.5,
-      244.7
+      347.6,
+      250.7
      ],
-     "yaw_deg": 18.6,
+     "yaw_deg": 61.2,
      "instance": 1
     },
     {
      "id": "green_d",
      "role": "distractor",
      "table_mm": [
-      282.0,
-      13.8
+      211.7,
+      6.1
      ],
      "pixel": [
-      436.9,
-      252.5
+      435.1,
+      292.6
      ],
-     "yaw_deg": 150.6,
+     "yaw_deg": 219.1,
      "instance": 2
     }
    ],
@@ -1102,39 +1137,52 @@
    ]
   },
   {
-   "layout_id": "G1-03",
+   "layout_id": "G1-08",
    "set": "study2",
    "condition": "G1",
-   "image": "layouts/img/G1-03.jpg",
-   "instruction": "put the black cap in the pink tumbler",
-   "target": "black_cap",
+   "image": "layouts/img/G1-08.jpg",
+   "instruction": "put the red block in the pink tumbler",
+   "target": "red_block",
    "container": "pink_tumbler",
    "pieces": [
     {
-     "id": "black_cap",
+     "id": "red_block",
      "role": "target",
      "table_mm": [
-      218.7,
-      185.2
+      232.0,
+      167.8
      ],
      "pixel": [
-      310.2,
-      264.4
+      324.5,
+      259.7
      ],
-     "yaw_deg": 114.1
+     "yaw_deg": 180.8
     },
     {
-     "id": "orange_cube",
+     "id": "blue_b",
      "role": "distractor",
      "table_mm": [
-      277.9,
-      115.5
+      294.2,
+      8.1
      ],
      "pixel": [
-      367.3,
-      242.9
+      442.1,
+      247.0
      ],
-     "yaw_deg": 18.8
+     "yaw_deg": 209.2
+    },
+    {
+     "id": "green_d",
+     "role": "distractor",
+     "table_mm": [
+      206.4,
+      -25.8
+     ],
+     "pixel": [
+      459.4,
+      300.7
+     ],
+     "yaw_deg": 156.1
     }
    ],
    "arm_order": [
@@ -1143,42 +1191,52 @@
    ]
   },
   {
-   "layout_id": "G2-04",
+   "layout_id": "G1-09",
    "set": "study2",
-   "condition": "G2",
-   "image": "layouts/img/G2-04.jpg",
-   "instruction": "put the blue B nearest the pink tumbler in the mug",
-   "target": "blue_b",
-   "container": "mug",
-   "rule": "nearest_pink_tumbler",
+   "condition": "G1",
+   "image": "layouts/img/G1-09.jpg",
+   "instruction": "put the yellow A in the pink tumbler",
+   "target": "yellow_a",
+   "container": "pink_tumbler",
    "pieces": [
     {
-     "id": "blue_b",
+     "id": "yellow_a",
      "role": "target",
      "table_mm": [
-      168.4,
-      117.8
+      221.9,
+      -1.6
      ],
      "pixel": [
-      344.9,
-      302.1
+      442.1,
+      287.7
      ],
-     "yaw_deg": 170.0,
-     "instance": 1
+     "yaw_deg": 100.8
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      175.5,
+      142.1
+     ],
+     "pixel": [
+      329.2,
+      294.2
+     ],
+     "yaw_deg": 53.5
     },
     {
      "id": "blue_b",
      "role": "distractor",
      "table_mm": [
-      305.0,
-      26.7
+      254.7,
+      179.3
      ],
      "pixel": [
-      430.3,
-      239.5
+      322.0,
+      247.0
      ],
-     "yaw_deg": 175.8,
-     "instance": 2
+     "yaw_deg": 112.3
     }
    ],
    "arm_order": [
@@ -1199,27 +1257,40 @@
      "id": "pink_cylinder",
      "role": "target",
      "table_mm": [
-      223.5,
-      57.6
+      190.0,
+      97.7
      ],
      "pixel": [
-      398.3,
-      278.4
+      363.8,
+      292.1
      ],
-     "yaw_deg": 103.1
+     "yaw_deg": 229.7
     },
     {
-     "id": "blue_b",
+     "id": "green_d",
      "role": "distractor",
      "table_mm": [
-      219.3,
-      189.8
+      260.3,
+      69.7
      ],
      "pixel": [
-      307.4,
-      263.6
+      395.2,
+      257.0
      ],
-     "yaw_deg": 34.4
+     "yaw_deg": 342.2
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      190.2,
+      169.6
+     ],
+     "pixel": [
+      313.8,
+      281.9
+     ],
+     "yaw_deg": 106.4
     }
    ],
    "arm_order": [
@@ -1228,127 +1299,42 @@
    ]
   },
   {
-   "layout_id": "G2-05",
+   "layout_id": "G2-15",
    "set": "study2",
    "condition": "G2",
-   "image": "layouts/img/G2-05.jpg",
-   "instruction": "put the left green D in the pink tumbler",
-   "target": "green_d",
+   "image": "layouts/img/G2-15.jpg",
+   "instruction": "put the orange cube nearest the mug in the pink tumbler",
+   "target": "orange_cube",
    "container": "pink_tumbler",
-   "rule": "leftmost",
+   "rule": "nearest_mug",
    "pieces": [
     {
-     "id": "green_d",
+     "id": "orange_cube",
      "role": "target",
      "table_mm": [
-      207.4,
-      110.7
+      212.0,
+      -6.4
      ],
      "pixel": [
-      357.9,
-      280.2
+      444.7,
+      294.3
      ],
-     "yaw_deg": 108.7,
+     "yaw_deg": 129.5,
      "instance": 1
     },
     {
-     "id": "green_d",
+     "id": "orange_cube",
      "role": "distractor",
      "table_mm": [
-      298.5,
-      17.9
+      191.5,
+      173.1
      ],
      "pixel": [
-      435.7,
-      243.7
+      311.8,
+      280.7
      ],
-     "yaw_deg": 20.8,
+     "yaw_deg": 264.7,
      "instance": 2
-    }
-   ],
-   "arm_order": [
-    "B",
-    "C-Q"
-   ]
-  },
-  {
-   "layout_id": "G3-05",
-   "set": "study2",
-   "condition": "G3",
-   "image": "layouts/img/G3-05.jpg",
-   "instruction": "put the blue B in the yellow bowl",
-   "target": "blue_b",
-   "container": "yellow_bowl",
-   "new_container": "yellow_bowl",
-   "replaces": "pink_tumbler",
-   "rims": {
-    "mug": [
-     521.0,
-     250.5,
-     22.3,
-     19.8
-    ],
-    "yellow_bowl": [
-     254.0,
-     312.9,
-     43.8,
-     45.2
-    ]
-   },
-   "pieces": [
-    {
-     "id": "blue_b",
-     "role": "target",
-     "table_mm": [
-      256.8,
-      108.1
-     ],
-     "pixel": [
-      368.6,
-      254.2
-     ],
-     "yaw_deg": 209.5
-    }
-   ],
-   "arm_order": [
-    "C-Q",
-    "B"
-   ]
-  },
-  {
-   "layout_id": "G1-05",
-   "set": "study2",
-   "condition": "G1",
-   "image": "layouts/img/G1-05.jpg",
-   "instruction": "put the yellow A in the mug",
-   "target": "yellow_a",
-   "container": "mug",
-   "pieces": [
-    {
-     "id": "yellow_a",
-     "role": "target",
-     "table_mm": [
-      236.5,
-      143.0
-     ],
-     "pixel": [
-      341.7,
-      260.4
-     ],
-     "yaw_deg": 315.8
-    },
-    {
-     "id": "green_d",
-     "role": "distractor",
-     "table_mm": [
-      236.4,
-      50.2
-     ],
-     "pixel": [
-      405.5,
-      272.2
-     ],
-     "yaw_deg": 293.9
     }
    ],
    "arm_order": [
@@ -1369,27 +1355,226 @@
      "id": "pink_cylinder",
      "role": "target",
      "table_mm": [
-      204.0,
-      103.9
+      310.1,
+      24.2
      ],
      "pixel": [
-      362.0,
-      283.1
+      432.6,
+      237.4
      ],
-     "yaw_deg": 274.9
+     "yaw_deg": 82.7
     },
     {
      "id": "green_d",
      "role": "distractor",
      "table_mm": [
-      272.9,
-      117.5
+      197.9,
+      141.7
      ],
      "pixel": [
-      365.2,
-      245.1
+      334.5,
+      281.3
      ],
-     "yaw_deg": 85.6
+     "yaw_deg": 226.2
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      205.8,
+      43.0
+     ],
+     "pixel": [
+      406.4,
+      290.7
+     ],
+     "yaw_deg": 325.9
+    }
+   ],
+   "arm_order": [
+    "C-Q",
+    "B"
+   ]
+  },
+  {
+   "layout_id": "G1-10",
+   "set": "study2",
+   "condition": "G1",
+   "image": "layouts/img/G1-10.jpg",
+   "instruction": "put the pink cylinder in the mug",
+   "target": "pink_cylinder",
+   "container": "mug",
+   "pieces": [
+    {
+     "id": "pink_cylinder",
+     "role": "target",
+     "table_mm": [
+      302.5,
+      53.8
+     ],
+     "pixel": [
+      411.7,
+      237.8
+     ],
+     "yaw_deg": 348.6
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      213.0,
+      27.9
+     ],
+     "pixel": [
+      418.6,
+      288.7
+     ],
+     "yaw_deg": 183.0
+    },
+    {
+     "id": "green_d",
+     "role": "distractor",
+     "table_mm": [
+      169.0,
+      151.3
+     ],
+     "pixel": [
+      321.2,
+      296.7
+     ],
+     "yaw_deg": 181.3
+    }
+   ],
+   "arm_order": [
+    "B",
+    "C-Q"
+   ]
+  },
+  {
+   "layout_id": "G2-06",
+   "set": "study2",
+   "condition": "G2",
+   "image": "layouts/img/G2-06.jpg",
+   "instruction": "put the right orange cube in the mug",
+   "target": "orange_cube",
+   "container": "mug",
+   "rule": "rightmost",
+   "pieces": [
+    {
+     "id": "orange_cube",
+     "role": "target",
+     "table_mm": [
+      264.1,
+      46.9
+     ],
+     "pixel": [
+      411.5,
+      257.8
+     ],
+     "yaw_deg": 343.4,
+     "instance": 1
+    },
+    {
+     "id": "orange_cube",
+     "role": "distractor",
+     "table_mm": [
+      283.6,
+      133.9
+     ],
+     "pixel": [
+      356.5,
+      238.1
+     ],
+     "yaw_deg": 57.2,
+     "instance": 2
+    }
+   ],
+   "arm_order": [
+    "C-Q",
+    "B"
+   ]
+  },
+  {
+   "layout_id": "G2-01",
+   "set": "study2",
+   "condition": "G2",
+   "image": "layouts/img/G2-01.jpg",
+   "instruction": "put the left blue B in the pink tumbler",
+   "target": "blue_b",
+   "container": "pink_tumbler",
+   "rule": "leftmost",
+   "pieces": [
+    {
+     "id": "blue_b",
+     "role": "target",
+     "table_mm": [
+      218.5,
+      125.1
+     ],
+     "pixel": [
+      350.1,
+      272.2
+     ],
+     "yaw_deg": 270.5,
+     "instance": 1
+    },
+    {
+     "id": "blue_b",
+     "role": "distractor",
+     "table_mm": [
+      237.2,
+      54.7
+     ],
+     "pixel": [
+      402.4,
+      271.2
+     ],
+     "yaw_deg": 83.4,
+     "instance": 2
+    }
+   ],
+   "arm_order": [
+    "B",
+    "C-Q"
+   ]
+  },
+  {
+   "layout_id": "G2-11",
+   "set": "study2",
+   "condition": "G2",
+   "image": "layouts/img/G2-11.jpg",
+   "instruction": "put the green D nearest the mug in the pink tumbler",
+   "target": "green_d",
+   "container": "pink_tumbler",
+   "rule": "nearest_mug",
+   "pieces": [
+    {
+     "id": "green_d",
+     "role": "target",
+     "table_mm": [
+      297.8,
+      63.4
+     ],
+     "pixel": [
+      404.7,
+      239.0
+     ],
+     "yaw_deg": 19.8,
+     "instance": 1
+    },
+    {
+     "id": "green_d",
+     "role": "distractor",
+     "table_mm": [
+      269.8,
+      151.2
+     ],
+     "pixel": [
+      342.9,
+      242.8
+     ],
+     "yaw_deg": 37.6,
+     "instance": 2
     }
    ],
    "arm_order": [

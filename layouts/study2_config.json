@@ -1,7 +1,7 @@
 {
  "seed": 20261208,
  "pilot_seed": 20261209,
- "n": 10,
+ "n": 15,
  "pilot_per_condition": 2,
  "band_mm": [
   200,
@@ -18,7 +18,8 @@
    "orange_cube",
    "blue_b",
    "green_d"
-  ]
+  ],
+  "n_distractors": 2
  },
  "G2": {
   "objects": [
@@ -42,5 +43,9 @@
    "green_d"
   ]
  },
- "note": "objects chosen 8 Dec from calib/study2_candidates.jpg (see study2_keep_away_v1.png); cut out by scripts/extract_objects.py"
+ "note": "objects chosen 8 Dec from calib/study2_candidates.jpg (see study2_keep_away_v1.png); cut out by scripts/extract_objects.py; after the pilot (8 Dec): G1 and G2 only, 15 each, G1 with two distractors",
+ "conditions": [
+  "G1",
+  "G2"
+ ]
 }

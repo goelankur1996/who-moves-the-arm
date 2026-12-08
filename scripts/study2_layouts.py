@@ -1,11 +1,15 @@
 """Study 2 layouts: tasks that words alone cannot specify (PREREG_STUDY2.md, to be written before any scored trial).
 
     python scripts/study2_layouts.py        # reads layouts/study2_config.json
-                                            # writes layouts/study2.json, layouts/pilot.json, layouts/img/{G,P}*.jpg
+                                            # writes layouts/study2.json and layouts/img/G*.jpg
+    python scripts/study2_layouts.py --pilot   # also the pilot (drawn once on 8 Dec; do not redraw)
 
-Three conditions, 10 layouts each (n in the config):
-  G1 unseen object      the target is an object never in the demos (photographed with
-                        scripts/capture_object.py); one training object as a distractor.
+After the pilot (8 Dec): conditions G1 and G2 only, 15 layouts each, G1 with two training
+distractors (PREREG_STUDY2, "Changes after the pilot"). G3 stays in the code for the record.
+
+Conditions (n layouts each, from the config; the pilot had all three):
+  G1 unseen object      the target is an object never in the demos (cut from a photo,
+                        scripts/extract_objects.py); n_distractors training objects as distractors.
   G2 lookalikes         `copies` identical training objects (a pair: two blue Bs, two green Ds or two
                         orange cubes, in turn); the target is singled out by position, "the left /
                         right <object>" (as the scene camera sees it; "leftmost" with three) or
@@ -87,8 +91,9 @@ def make(geo, rng, cfg, cond, i, lid, set_name, band):
         n_t = len(cfg["G1"]["targets"])
         t = cfg["G1"]["targets"][i % n_t]
         c = LY.CONTAINERS[(i + i // n_t) % 2]  # each object goes to both containers over the set
-        d = cfg["G1"]["distractors"][int(rng.integers(len(cfg["G1"]["distractors"])))]
-        pieces = place(geo, rng, [(t, "target", None), (d, "distractor", None)], band)
+        k = cfg["G1"].get("n_distractors", 1)
+        ds = [cfg["G1"]["distractors"][j] for j in rng.permutation(len(cfg["G1"]["distractors"]))[:k]]
+        pieces = place(geo, rng, [(t, "target", None)] + [(d, "distractor", None) for d in ds], band)
         L.update(instruction=f"put {LY.phrase(t)} in {LY.phrase(c)}", target=t, container=c)
     elif cond == "G2":
         g = cfg["G2"]
@@ -118,7 +123,7 @@ def make(geo, rng, cfg, cond, i, lid, set_name, band):
 def build(geo, cfg, seed, set_name, prefix, per_cond, band):
     rng = np.random.default_rng(seed)
     out = []
-    for cond in ("G1", "G2", "G3"):
+    for cond in cfg.get("conditions", ["G1", "G2", "G3"]):
         for i in range(per_cond):
             lid = f"{cond}-{i + 1:02d}" if prefix == "G" else f"P-{cond[1]}{i + 1}"
             out.append(make(geo, rng, cfg, cond, i, lid, set_name, band))
@@ -133,15 +138,18 @@ def main():
     os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     cfg = json.load(open(CONFIG))
     cat = LY.catalog()
-    need = set(cfg["G1"]["targets"]) | set(cfg["G2"]["objects"]) | {cfg["G3"]["container"]}
+    conds = cfg.get("conditions", ["G1", "G2", "G3"])
+    need = set(cfg["G1"]["targets"]) | set(cfg["G2"]["objects"]) | ({cfg["G3"]["container"]} if "G3" in conds else set())
     missing = [o for o in need if o not in cat and o not in LY.SHAPES]
     assert not missing, f"not photographed yet: {missing} (scripts/capture_object.py)"
     geo = LY.Geometry(LY.CALIB, LY.BASE)
     band = cfg.get("band_mm", [200, 320])
     meta = {**json.load(open(f"{LY.OUT}/layouts.json"))["meta"], "config": cfg, "band_mm": band,
             "sep_px": SEP_PX, "sep_mm": SEP_MM}
-    for name, seed, set_name, prefix, n in (("study2", cfg["seed"], "study2", "G", cfg["n"]),
-                                            ("pilot", cfg["pilot_seed"], "pilot", "P", cfg["pilot_per_condition"])):
+    jobs = [("study2", cfg["seed"], "study2", "G", cfg["n"])]
+    if "--pilot" in sys.argv:  # the pilot's layouts were drawn once (8 Dec, G1-G3) and are kept as run
+        jobs.append(("pilot", cfg["pilot_seed"], "pilot", "P", cfg["pilot_per_condition"]))
+    for name, seed, set_name, prefix, n in jobs:
         ls = build(geo, cfg, seed, set_name, prefix, n, band)
         for L in ls:
             cv2.imwrite(L["image"], LY.render(geo, L), [cv2.IMWRITE_JPEG_QUALITY, 90])
