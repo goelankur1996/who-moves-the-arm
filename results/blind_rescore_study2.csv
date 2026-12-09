@@ -1,0 +1,61 @@
+blind_id,trial_id,arm,layout_id,condition,live_first,blind_first,live_progress,live_reason,blind_progress,blind_reason,blind_note,blind_success
+cb0e4d,study2_B_G2-02_ck10k_1,B,G2-02,G2,none,other,0,other,0,other,It went for the space in the middle of the two objects more leaning towards the wrong object. Then it kept trying to go into that empty space again and again.,False
+e77f47,study2_C-Q_G2-05_ck14k_1,C-Q,G2-05,G2,asked,asked,4,,4,,Since it was opening at the container but the object wasn't falling due to sticky finger. I helped a bit.,True
+acb93d,study2_B_G1-07_ck10k_1,B,G1-07,G1,asked,asked,1,grasp,1,grasp,,False
+54c9be,study2_B_G1-15_ck10k_1,B,G1-15,G1,other,other,0,wrong_piece,0,wrong_piece,First it went for the wrong piece. Then it kept wandering in the empty space.,False
+58fbeb,study2_C-Q_G2-12_ck14k_1,C-Q,G2-12,G2,asked,asked,1,grasp,1,grasp,Reached for the right cube. Failed to grasp. Then came back to home pose. Wandered there.,False
+70517e,study2_C-Q_G2-07_ck14k_1,C-Q,G2-07,G2,asked,asked,2,froze,2,froze,Picked the right object. Held it. Got confused about the right container. Kept wandering. Never released or dropped the object.,False
+67af5a,study2_B_G2-13_ck10k_1,B,G2-13,G2,other,other,0,wrong_piece,1,grasp,Picked up the incorrect object first. Dropped it close to the correct object. Then reached for the correct object. Seems more like a fluke than strategy.,False
+b88676,study2_B_G2-03_ck10k_1,B,G2-03,G2,asked,asked,1,grasp,1,grasp,,False
+f0590b,study2_C-Q_G2-06_ck14k_1,C-Q,G2-06,G2,asked,asked,4,,4,,Task was completed within 20 seconds. But it still didn't automatically end the episode. The arm also kept wandering back and forth near the home pose till the end of the 120sec timer.,True
+40d992,study2_C-Q_G2-08_ck14k_1,C-Q,G2-08,G2,asked,asked,1,grasp,1,other,It first went for the correct object. Pushed that away. Then by mistake pulled in the incorrect object into the same vicinity. Then picked that incorrect object and wandered near the incorrect container.,False
+98f64b,study2_C-Q_G1-10_ck14k_2,C-Q,G1-10,G1,none,none,0,other,0,froze,Went for empty space between the objects.,False
+ca4243,study2_C-Q_G2-15_ck14k_1,C-Q,G2-15,G2,asked,asked,1,grasp,1,grasp,"It's a bit reluctant ""reached"" from my end since the fingers closed a bit far from the actual object but the moving finger's tip literally pushed the correct object forward once. After one attempt at reach, it wandered at home pose.",False
+5a7fa6,study2_C-Q_G1-02_ck14k_1,C-Q,G1-02,G1,asked,asked,1,grasp,1,grasp,,False
+b3897c,study2_C-Q_G1-13_ck14k_1,C-Q,G1-13,G1,asked,asked,1,grasp,1,grasp,,False
+44329c,study2_C-Q_G1-08_ck14k_1,C-Q,G1-08,G1,asked,asked,3,released_outside,3,rim,,False
+fe4467,study2_B_G1-09_ck10k_1,B,G1-09,G1,other,other,0,wrong_piece,0,wrong_piece,,False
+6bb5ec,study2_B_G2-07_ck10k_1,B,G2-07,G2,asked,asked,1,grasp,1,grasp,,False
+7f2fbb,study2_C-Q_G2-11_ck14k_1,C-Q,G2-11,G2,asked,asked,2,froze,2,froze,Got confused. Wandered close to the incorrect container while holding the correct object.,False
+915fee,study2_C-Q_G2-14_ck14k_2,C-Q,G2-14,G2,asked,asked,4,,4,,,True
+9791d5,study2_C-Q_G2-09_ck14k_1,C-Q,G2-09,G2,asked,asked,4,,4,,,True
+39ed9f,study2_C-Q_G2-04_ck14k_1,C-Q,G2-04,G2,asked,asked,2,froze,2,froze,,False
+7dbb1c,study2_C-Q_G2-13_ck14k_1,C-Q,G2-13,G2,asked,asked,1,grasp,1,grasp,,False
+0a0082,study2_B_G1-04_ck10k_1,B,G1-04,G1,other,other,0,wrong_piece,0,wrong_piece,,False
+88907c,study2_B_G2-15_ck10k_1,B,G2-15,G2,none,none,0,other,0,missed,,False
+ddd123,study2_B_G2-08_ck10k_1,B,G2-08,G2,asked,asked,2,froze,2,froze,Picked the right object. And then got confused and wandered around the wrong container.,False
+0bce57,study2_C-Q_G1-06_ck14k_1,C-Q,G1-06,G1,asked,asked,1,grasp,1,grasp,,False
+12412e,study2_B_G2-12_ck10k_1,B,G2-12,G2,other,other,0,wrong_piece,0,wrong_piece,,False
+a1bdae,study2_C-Q_G1-03_ck14k_1,C-Q,G1-03,G1,asked,asked,1,grasp,1,grasp,,False
+71d430,study2_B_G1-06_ck10k_1,B,G1-06,G1,asked,asked,2,dropped,2,dropped,It first picked the right object. Went for the right container. But came back and dropped the right piece. Picked up the wrong piece and put it into the right container.,False
+29d4f2,study2_C-Q_G1-04_ck14k_1,C-Q,G1-04,G1,asked,asked,2,dropped,2,dropped,,False
+741588,study2_B_G1-13_ck10k_2,B,G1-13,G1,asked,asked,4,,4,,,True
+d147f1,study2_B_G1-12_ck10k_1,B,G1-12,G1,asked,asked,3,released_outside,3,released_outside,,False
+86c28a,study2_B_G2-04_ck10k_1,B,G2-04,G2,other,none,0,wrong_piece,0,missed,,False
+949f7d,study2_B_G1-03_ck10k_1,B,G1-03,G1,other,other,1,other,1,grasp,,False
+f83ad6,study2_B_G1-01_ck10k_1,B,G1-01,G1,other,other,0,wrong_piece,0,wrong_piece,,False
+bb717a,study2_B_G2-01_ck10k_1,B,G2-01,G2,other,other,0,wrong_piece,1,other,It's an accidental reach. Because originally it picked the wrong object and then dropped it very near the correct object.,False
+ca97eb,study2_B_G2-05_ck10k_1,B,G2-05,G2,other,other,0,wrong_piece,1,other,It picked the incorrect object. Dropped it accidentally near the correct object. So it accidentally reached the correct object.,False
+8ff339,study2_B_G1-14_ck10k_1,B,G1-14,G1,other,other,0,wrong_piece,0,wrong_piece,,False
+fed185,study2_C-Q_G1-12_ck14k_1,C-Q,G1-12,G1,asked,asked,2,froze,2,froze,,False
+252626,study2_B_G1-02_ck10k_1,B,G1-02,G1,other,other,0,wrong_piece,0,wrong_piece,,False
+82dbcf,study2_B_G1-05_ck10k_1,B,G1-05,G1,other,other,0,wrong_piece,0,wrong_piece,,False
+fbede2,study2_B_G1-08_ck10k_1,B,G1-08,G1,asked,asked,3,released_outside,3,released_outside,,False
+93424d,study2_C-Q_G1-07_ck14k_1,C-Q,G1-07,G1,asked,asked,1,grasp,1,grasp,,False
+dc8665,study2_B_G2-14_ck10k_1,B,G2-14,G2,asked,asked,4,,4,,,True
+0f03c4,study2_B_G2-10_ck10k_2,B,G2-10,G2,other,other,0,wrong_piece,0,wrong_piece,,False
+061c3d,study2_B_G2-06_ck10k_2,B,G2-06,G2,asked,asked,2,dropped,2,dropped,Interesting episode because it remained stuck at home pose for about 110 seconds and picked up the right object in the last 10 seconds and dropped it.,False
+c55aa4,study2_C-Q_G1-11_ck14k_1,C-Q,G1-11,G1,asked,none,0,missed,0,missed,,False
+6aad77,study2_B_G2-11_ck10k_1,B,G2-11,G2,other,other,1,grasp,1,grasp,,False
+310ad3,study2_C-Q_G1-14_ck14k_2,C-Q,G1-14,G1,asked,asked,3,other,2,dropped,Picked and carried the right object. Dropped it. Then picked up an incorrect object and put it into the correct container.,False
+af5d11,study2_C-Q_G2-03_ck14k_1,C-Q,G2-03,G2,asked,asked,2,froze,2,froze,,False
+463241,study2_C-Q_G2-01_ck14k_1,C-Q,G2-01,G2,other,other,0,wrong_piece,0,missed,,False
+3e1365,study2_C-Q_G1-15_ck14k_1,C-Q,G1-15,G1,asked,asked,1,grasp,1,grasp,,False
+b08b9d,study2_C-Q_G1-05_ck14k_1,C-Q,G1-05,G1,asked,asked,1,grasp,3,released_outside,It actually would have dropped it into the container. But the gripper finger was sticky and the object got carried back away from the container. Then it fell outside. This wasn't voided because it didn't appear like the bot tried to release in the instance. Doesn't affect the result for reach.,False
+2d7b15,study2_C-Q_G1-01_ck14k_1,C-Q,G1-01,G1,none,none,0,froze,0,froze,,False
+1d3b34,study2_C-Q_G1-09_ck14k_1,C-Q,G1-09,G1,asked,asked,3,other,3,released_outside,Dropped the correct object and picked up an incorrect one and put it into the container.,False
+52c021,study2_B_G2-09_ck10k_1,B,G2-09,G2,asked,asked,1,grasp,1,grasp,,False
+cf7ef6,study2_C-Q_G2-10_ck14k_1,C-Q,G2-10,G2,asked,asked,4,,4,,,True
+38c6dd,study2_B_G1-11_ck10k_1,B,G1-11,G1,other,other,0,wrong_piece,0,wrong_piece,,False
+31da90,study2_B_G1-10_ck10k_1,B,G1-10,G1,asked,asked,3,released_outside,2,dropped,,False
+a18b76,study2_C-Q_G2-02_ck14k_1,C-Q,G2-02,G2,asked,asked,1,grasp,1,grasp,,False

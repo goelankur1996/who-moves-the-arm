@@ -10,6 +10,7 @@ never published; do not open it before the reveal.
     python3 scripts/blind_web.py encode    # repeat until 'all done': v/<id>.mp4, f/<id>.jpg
     python3 scripts/blind_web.py reveal scores.json   # after scoring: results/blind_rescore.csv
     add --study2 to any step for Study 2 (B and C-Q; runs/blind_web_s2/, results/blind_rescore_study2.csv)
+    add --study3 for Study 3 (B-R and C-0; runs/blind_web_s3/, results/blind_rescore_study3.csv)
 
 Each video: the scene camera (480x360, as the policy saw it) above the wrist camera (320x240),
 12 fps, H.264. f/<id>.jpg is the last scene frame at full size, for judging where the piece ended.
@@ -35,8 +36,11 @@ SETS = {
                # E3-03 / C-Q: attempt 1 voided (sticky fingers), attempt 2 scored (agreed 8 Dec); attempt 3 not to run
                "override": {("E3-03", "C-Q"): "scored_C-Q_E3-03_ck14k_2"}},
     "study2": {"out": "blind_web_s2", "kind": "study2", "arms": ("B", "C-Q"), "ring_arm": "C-Q", "override": {}},
+    # Study 3: C-0's copies get B-R's frozen rings (the same rings C-Q had), so every video shows rings
+    "study3": {"out": "blind_web_s3", "kind": "study3", "arms": ("B-R", "C-0"), "ring_arm": "B-R", "plain_arm": "C-0",
+               "override": {}},
 }
-CFG = SETS["study2" if "--study2" in sys.argv else "study1"]
+CFG = SETS["study3" if "--study3" in sys.argv else "study2" if "--study2" in sys.argv else "study1"]
 OUT = REPO / "runs" / CFG["out"]
 ARMS = CFG["arms"]
 SCORED_ATTEMPT = CFG["override"]
@@ -127,7 +131,7 @@ def encode_some(budget_s=140):
             break
         r = live[key[it["id"]]]
         tmp = OUT / "v" / f"{it['id']}.part.mp4"
-        it["seconds"] = encode(r, rings[r["layout_id"]] if r["arm"] == "B" else None, tmp, OUT / "f" / f"{it['id']}.jpg")
+        it["seconds"] = encode(r, rings[r["layout_id"]] if r["arm"] == CFG.get("plain_arm", "B") else None, tmp, OUT / "f" / f"{it['id']}.jpg")
         tmp.rename(OUT / "v" / f"{it['id']}.mp4")
         json.dump(plan, open(OUT / "items.json", "w"), indent=1)
     done = sum("seconds" in i for i in plan)
@@ -146,7 +150,7 @@ def reveal(scores_path):
                      "live_progress": r["progress"], "live_reason": r["reason"],
                      "blind_progress": s.get("progress", ""), "blind_reason": s.get("reason", ""),
                      "blind_note": s.get("note", ""), "blind_success": s.get("progress") == 4 if s else ""})
-    dst = REPO / "results" / ("blind_rescore_study2.csv" if CFG["kind"] == "study2" else "blind_rescore.csv")
+    dst = REPO / "results" / {"study2": "blind_rescore_study2.csv", "study3": "blind_rescore_study3.csv"}.get(CFG["kind"], "blind_rescore.csv")
     with open(dst, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader(); w.writerows(rows)

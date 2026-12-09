@@ -1,0 +1,362 @@
+{
+"0d894a": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"0de179": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"0f1653": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"103ab5": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"129a72": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"138a0a": {
+"first": "none",
+"progress": 1,
+"reason": "grasp",
+"note": ""
+},
+"1ba515": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"1c7c84": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"24c978": {
+"first": "other",
+"progress": 2,
+"reason": "froze",
+"note": ""
+},
+"251c2a": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"257a32": {
+"first": "asked",
+"progress": 2,
+"reason": "dropped",
+"note": ""
+},
+"25b3db": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"27d198": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": "[first choice set 10 Dec to the live score; was none, which contradicted wrong_piece]"
+},
+"2d0a84": {
+"first": "asked",
+"progress": 2,
+"reason": "dropped",
+"note": ""
+},
+"31f7df": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"3ae58e": {
+"first": "asked",
+"progress": 2,
+"reason": "dropped",
+"note": ""
+},
+"3de77a": {
+"first": "asked",
+"progress": 2,
+"reason": "dropped",
+"note": ""
+},
+"4383f9": {
+"first": "asked",
+"progress": 1,
+"reason": "grasp",
+"note": ""
+},
+"44168f": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"4e1a5d": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"4e30ad": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"52bee5": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"55185e": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"57c36f": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"5b2bd8": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"5b8985": {
+"first": "asked",
+"progress": 2,
+"reason": "dropped",
+"note": ""
+},
+"6121a8": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"6141ba": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"65789a": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"70a910": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"724ad5": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"76078f": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"85264e": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"91e83f": {
+"first": "none",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"94f583": {
+"first": "asked",
+"progress": 1,
+"reason": "grasp",
+"note": ""
+},
+"968b7e": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"9f8d91": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"abfdf4": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"af1fbc": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"b06c39": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"b1e2e2": {
+"first": "other",
+"progress": 1,
+"reason": "grasp",
+"note": "Accidentally reached for the correct object. It did NOT actually go for the correct object. But the tip of a finger collided with the correct object on the way to an incorrect object. [first choice corrected 10 Dec from asked, by the first-object rule]"
+},
+"b53c39": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"bfeb67": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"c2f4bb": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"c6067b": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"c7655d": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"cbb3f0": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"d05080": {
+"first": "asked",
+"progress": 2,
+"reason": "dropped",
+"note": ""
+},
+"d1ddbb": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"d74725": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"d7b7c1": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": "[first choice set 10 Dec to the live score; was asked, which contradicted wrong_piece]"
+},
+"d965df": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"dbffef": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"de4546": {
+"first": "asked",
+"progress": 2,
+"reason": "dropped",
+"note": ""
+},
+"ebea64": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"f1d9b7": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"f2d6e3": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+},
+"f66019": {
+"first": "other",
+"progress": 0,
+"reason": "wrong_piece",
+"note": ""
+},
+"fc6b29": {
+"first": "asked",
+"progress": 2,
+"reason": "dropped",
+"note": "Dropped the correct piece. And then picked up a wrong piece. And put it into the right container."
+},
+"ff944f": {
+"first": "none",
+"progress": 0,
+"reason": "froze",
+"note": ""
+}
+}

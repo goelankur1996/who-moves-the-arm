@@ -1,7 +1,8 @@
 # Preregistration, Study 3: Does it take training with rings AND using them?
 
-Draft, 9 Dec 2026. Frozen at the commit that replaces this line with "Frozen: <date>", before any
-Study 3 trial. Later changes are listed under Deviations.
+Frozen: 9 Dec 2026 10:35, at commit f866f24, before the first Study 3 trial (11:34). This line still
+read "Draft" in that commit by mistake; nothing above Deviations has changed since. Later changes are
+listed under Deviations.
 
 ## Question
 
@@ -112,4 +113,20 @@ a stray object). At most one re-run per trial; every void is logged with its rea
 
 ## Deviations
 
-None yet.
+1. **Exploratory check after the session: plain B and B with only the object ring (9 Dec 2026).**
+   Added 9 Dec, after all 60 Study 3 trials and after the live results were seen; it tests no
+   hypothesis. B-R froze in 24 of 30 trials, and B's model is known to sit close to not leaving its
+   rest pose (PREREG deviation 12), so two arms were run as kind `dev` on six Study 2 layouts on which
+   B went for the asked object in Study 2 and B-R froze in Study 3 (G1-07, G1-12, G1-13, G2-06, G2-09,
+   G2-14): plain B (no rings), and B-R1 (B's model with only the magenta object ring from
+   `layouts/study3_marks.json`, no container ring; arm entry and `draw_rings()` in
+   `scripts/run_trials.py`). Same session setup and model server as Study 3. Result (live scores):
+   plain B left its rest pose on 6 of 6 and went for the asked object on 6 of 6 (1 success); B-R1
+   left it on 5 of 6 (1 success); B-R had frozen on all 6. Reading: B's model was starting normally
+   that day, and it is the container ring that stops it. With 6 layouts chosen because B already
+   chose right on them, this says nothing about whether the object ring helps B choose.
+2. **Scoring corrections from the videos (9 Dec 2026),** before the blind re-score. B-R G2-13: first
+   choice none -> other (one reach to the unringed B). C-0 G2-06: progress 2 (dropped) -> 3 (released
+   outside; held at the mug's rim, then fell beside it). Notes swapped back between C-0 G1-04 and C-0
+   G2-02, and notes added to B-R G1-15 and G2-09. No right-choice or success count changes. Each row
+   carries a bracketed note; the file before these changes is `runs/trials_before_study3_notes_9dec.csv`.

@@ -1,0 +1,61 @@
+trial_id,layout_id,condition,instruction,supervisor,grasp,release,piece_right,piece_px,piece_in_ring,cont_right,cont_px,cont_in_ring,arm_progress,arm_reason
+study2_C-Q_G2-10_ck14k_1,G2-10,G2,put the right blue B in the mug,qwen,"[391.7, 266.9]","[517.8, 258.2]",True,3.3,True,True,8.3,True,4,
+study2_C-Q_G2-10_ck14k_1,G2-10,G2,put the right blue B in the mug,claude,"[392.0, 265.0]","[522.0, 250.0]",True,1.8,True,True,1.1,True,4,
+study2_C-Q_G2-03_ck14k_1,G2-03,G2,put the orange cube nearest the mug in the pink tumbler,qwen,"[388.5, 240.0]","[254.7, 315.8]",True,6.1,True,True,2.9,True,2,froze
+study2_C-Q_G2-03_ck14k_1,G2-03,G2,put the orange cube nearest the mug in the pink tumbler,claude,"[393.0, 247.0]","[256.0, 315.0]",True,3.6,True,True,2.0,True,2,froze
+study2_C-Q_G1-12_ck14k_1,G1-12,G1,put the red block in the mug,qwen,"[388.5, 264.0]","[521.6, 258.2]",True,3.9,True,True,7.7,True,2,timeout
+study2_C-Q_G1-12_ck14k_1,G1-12,G1,put the red block in the mug,claude,"[390.0, 265.0]","[522.0, 250.0]",True,2.1,True,True,1.1,True,2,timeout
+study2_C-Q_G2-04_ck14k_1,G2-04,G2,put the blue B nearest the pink tumbler in the mug,qwen,"[309.8, 269.3]","[521.6, 249.6]",True,4.2,True,True,1.1,True,2,froze
+study2_C-Q_G2-04_ck14k_1,G2-04,G2,put the blue B nearest the pink tumbler in the mug,claude,"[312.0, 270.0]","[521.0, 253.0]",True,5.3,True,True,2.5,True,2,froze
+study2_C-Q_G2-14_ck14k_2,G2-14,G2,put the right green D in the mug,qwen,"[388.5, 258.2]","[517.8, 258.2]",True,7.0,True,True,8.3,True,4,
+study2_C-Q_G2-14_ck14k_2,G2-14,G2,put the right green D in the mug,claude,"[393.0, 261.0]","[522.0, 254.0]",True,3.5,True,True,3.6,True,4,
+study2_C-Q_G2-05_ck14k_1,G2-05,G2,put the left green D in the pink tumbler,qwen,"[332.8, 266.9]","[254.7, 315.8]",True,5.9,True,True,2.9,True,4,
+study2_C-Q_G2-05_ck14k_1,G2-05,G2,put the left green D in the pink tumbler,claude,"[338.0, 268.0]","[254.0, 314.0]",True,2.2,True,True,1.9,True,4,
+study2_C-Q_G1-05_ck14k_1,G1-05,G1,put the yellow A in the mug,qwen,"[416.6, 240.0]","[512.6, 258.2]",True,8.8,True,True,11.4,True,1,grasp
+study2_C-Q_G1-05_ck14k_1,G1-05,G1,put the yellow A in the mug,claude,"[421.0, 245.0]","[518.0, 254.0]",True,2.4,True,True,4.6,True,1,grasp
+study2_C-Q_G1-13_ck14k_1,G1-13,G1,put the yellow A in the mug,qwen,"[359.0, 249.6]","[512.6, 258.2]",True,8.3,True,True,11.4,True,1,grasp
+study2_C-Q_G1-13_ck14k_1,G1-13,G1,put the yellow A in the mug,claude,"[365.0, 255.0]","[520.0, 255.0]",True,0.9,True,True,4.6,True,1,grasp
+study2_C-Q_G1-11_ck14k_1,G1-11,G1,put the black cap in the pink tumbler,qwen,"[320.0, 316.8]","[254.7, 315.8]",True,9.3,True,True,2.9,True,0,missed
+study2_C-Q_G1-11_ck14k_1,G1-11,G1,put the black cap in the pink tumbler,claude,"[324.0, 318.0]","[257.0, 314.0]",True,8.4,True,True,1.7,True,0,missed
+study2_C-Q_G2-09_ck14k_1,G2-09,G2,put the left orange cube in the pink tumbler,qwen,"[361.6, 263.0]","[254.7, 315.8]",True,5.0,True,True,2.9,True,4,
+study2_C-Q_G2-09_ck14k_1,G2-09,G2,put the left orange cube in the pink tumbler,claude,"[365.0, 266.0]","[256.0, 315.0]",True,0.7,True,True,2.0,True,4,
+study2_C-Q_G2-13_ck14k_1,G2-13,G2,put the left blue B in the pink tumbler,qwen,"[309.8, 249.6]","[254.7, 315.8]",True,5.2,True,True,2.9,True,1,grasp
+study2_C-Q_G2-13_ck14k_1,G2-13,G2,put the left blue B in the pink tumbler,claude,"[315.0, 253.0]","[256.0, 314.0]",True,4.1,True,True,1.1,True,1,grasp
+study2_C-Q_G1-01_ck14k_1,G1-01,G1,put the yellow A in the pink tumbler,qwen,"[426.2, 277.9]","[254.7, 315.8]",True,7.3,True,True,2.9,True,0,froze
+study2_C-Q_G1-01_ck14k_1,G1-01,G1,put the yellow A in the pink tumbler,claude,"[427.0, 286.0]","[256.0, 314.0]",True,1.9,True,True,1.1,True,0,froze
+study2_C-Q_G1-15_ck14k_1,G1-15,G1,put the black cap in the mug,qwen,"[434.6, 249.6]","[512.6, 258.2]",True,3.7,True,True,11.4,True,1,grasp
+study2_C-Q_G1-15_ck14k_1,G1-15,G1,put the black cap in the mug,claude,"[438.0, 256.0]","[519.0, 253.0]",True,3.7,True,True,3.2,True,1,grasp
+study2_C-Q_G2-07_ck14k_1,G2-07,G2,put the blue B nearest the mug in the pink tumbler,qwen,"[357.8, 292.3]","[254.7, 315.8]",True,4.3,True,True,2.9,True,2,froze
+study2_C-Q_G2-07_ck14k_1,G2-07,G2,put the blue B nearest the mug in the pink tumbler,claude,"[362.0, 291.0]","[257.0, 315.0]",True,0.3,True,True,2.4,True,2,froze
+study2_C-Q_G1-04_ck14k_1,G1-04,G1,put the red block in the mug,qwen,"[379.5, 272.6]","[512.6, 258.2]",True,7.5,True,True,11.4,True,2,dropped
+study2_C-Q_G1-04_ck14k_1,G1-04,G1,put the red block in the mug,claude,"[380.0, 273.0]","[520.0, 250.0]",True,6.9,True,True,1.1,True,2,dropped
+study2_C-Q_G1-07_ck14k_1,G1-07,G1,put the black cap in the mug,qwen,"[370.6, 240.0]","[512.6, 258.2]",True,3.0,True,True,11.4,True,1,grasp
+study2_C-Q_G1-07_ck14k_1,G1-07,G1,put the black cap in the mug,claude,"[372.0, 243.0]","[521.0, 250.0]",True,1.7,True,True,0.5,True,1,grasp
+study2_C-Q_G2-02_ck14k_1,G2-02,G2,put the right green D in the mug,qwen,"[440.3, 249.6]","[512.6, 258.2]",True,6.1,True,True,11.4,True,1,grasp
+study2_C-Q_G2-02_ck14k_1,G2-02,G2,put the right green D in the mug,claude,"[441.0, 256.0]","[515.0, 250.0]",True,2.3,True,True,6.0,True,1,grasp
+study2_C-Q_G2-12_ck14k_1,G2-12,G2,put the orange cube nearest the pink tumbler in the mug,qwen,"[330.9, 297.1]","[512.6, 258.2]",True,2.0,True,True,11.4,True,1,grasp
+study2_C-Q_G2-12_ck14k_1,G2-12,G2,put the orange cube nearest the pink tumbler in the mug,claude,"[330.0, 298.0]","[522.0, 253.0]",True,0.8,True,True,2.7,True,1,grasp
+study2_C-Q_G1-14_ck14k_2,G1-14,G1,put the pink cylinder in the pink tumbler,qwen,"[422.4, 240.0]","[254.7, 315.8]",True,8.8,True,True,2.9,True,3,other
+study2_C-Q_G1-14_ck14k_2,G1-14,G1,put the pink cylinder in the pink tumbler,claude,"[426.0, 245.0]","[256.0, 314.0]",True,2.7,True,True,1.1,True,3,other
+study2_C-Q_G1-03_ck14k_1,G1-03,G1,put the black cap in the pink tumbler,qwen,"[336.0, 258.2]","[254.7, 315.8]",True,6.1,True,True,2.9,True,1,grasp
+study2_C-Q_G1-03_ck14k_1,G1-03,G1,put the black cap in the pink tumbler,claude,"[341.0, 262.0]","[255.0, 314.0]",True,1.7,True,True,1.2,True,1,grasp
+study2_C-Q_G2-08_ck14k_1,G2-08,G2,put the green D nearest the pink tumbler in the mug,qwen,"[346.2, 245.8]","[512.6, 249.6]",True,5.1,True,True,8.4,True,1,grasp
+study2_C-Q_G2-08_ck14k_1,G2-08,G2,put the green D nearest the pink tumbler in the mug,claude,"[349.0, 254.0]","[519.0, 252.0]",True,3.6,True,True,2.5,True,1,grasp
+study2_C-Q_G1-08_ck14k_1,G1-08,G1,put the red block in the pink tumbler,qwen,"[321.9, 263.0]","[254.7, 315.8]",True,4.2,True,True,2.9,True,3,released_outside
+study2_C-Q_G1-08_ck14k_1,G1-08,G1,put the red block in the pink tumbler,claude,"[323.0, 261.0]","[256.0, 314.0]",True,2.0,True,True,1.1,True,3,released_outside
+study2_C-Q_G1-09_ck14k_1,G1-09,G1,put the yellow A in the pink tumbler,qwen,"[436.5, 287.5]","[247.7, 315.8]",True,5.6,True,True,8.4,True,3,other
+study2_C-Q_G1-09_ck14k_1,G1-09,G1,put the yellow A in the pink tumbler,claude,"[439.0, 290.0]","[252.0, 315.0]",True,3.9,True,True,4.1,True,3,other
+study2_C-Q_G1-06_ck14k_1,G1-06,G1,put the pink cylinder in the pink tumbler,qwen,"[359.0, 289.9]","[247.7, 315.8]",True,5.3,True,True,8.4,True,1,grasp
+study2_C-Q_G1-06_ck14k_1,G1-06,G1,put the pink cylinder in the pink tumbler,claude,"[364.0, 293.0]","[252.0, 315.0]",True,0.9,True,True,4.1,True,1,grasp
+study2_C-Q_G2-15_ck14k_1,G2-15,G2,put the orange cube nearest the mug in the pink tumbler,qwen,"[440.3, 297.1]","[247.7, 315.8]",True,5.2,True,True,8.4,True,1,grasp
+study2_C-Q_G2-15_ck14k_1,G2-15,G2,put the orange cube nearest the mug in the pink tumbler,claude,"[444.0, 295.0]","[252.0, 315.0]",True,1.0,True,True,4.1,True,1,grasp
+study2_C-Q_G1-02_ck14k_1,G1-02,G1,put the pink cylinder in the mug,qwen,"[430.1, 232.3]","[512.6, 258.2]",True,5.7,True,True,11.4,True,1,grasp
+study2_C-Q_G1-02_ck14k_1,G1-02,G1,put the pink cylinder in the mug,claude,"[430.0, 237.0]","[517.0, 247.0]",True,2.6,True,True,5.3,True,1,grasp
+study2_C-Q_G1-10_ck14k_2,G1-10,G1,put the pink cylinder in the mug,qwen,"[247.7, 315.8]","[517.8, 258.2]",False,181.6,False,True,8.3,True,0,other
+study2_C-Q_G1-10_ck14k_2,G1-10,G1,put the pink cylinder in the mug,claude,"[409.0, 241.0]","[521.0, 255.0]",True,4.2,True,True,4.5,True,0,other
+study2_C-Q_G2-06_ck14k_1,G2-06,G2,put the right orange cube in the mug,qwen,"[408.3, 263.0]","[517.8, 258.2]",True,6.1,True,True,8.3,True,4,
+study2_C-Q_G2-06_ck14k_1,G2-06,G2,put the right orange cube in the mug,claude,"[410.0, 259.0]","[521.0, 250.0]",True,1.9,True,True,0.5,True,4,
+study2_C-Q_G2-01_ck14k_1,G2-01,G2,put the left blue B in the pink tumbler,qwen,"[346.2, 266.9]","[247.7, 315.8]",True,6.6,True,True,8.4,True,0,wrong_piece
+study2_C-Q_G2-01_ck14k_1,G2-01,G2,put the left blue B in the pink tumbler,claude,"[349.0, 271.0]","[252.0, 316.0]",True,1.6,True,True,4.7,True,0,wrong_piece
+study2_C-Q_G2-11_ck14k_1,G2-11,G2,put the green D nearest the mug in the pink tumbler,qwen,"[399.4, 237.1]","[247.7, 315.8]",True,5.6,True,True,8.4,True,2,froze
+study2_C-Q_G2-11_ck14k_1,G2-11,G2,put the green D nearest the mug in the pink tumbler,claude,"[401.0, 240.0]","[252.0, 315.0]",True,3.8,True,True,4.1,True,2,froze
