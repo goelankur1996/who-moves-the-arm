@@ -96,6 +96,11 @@ ARMS = {
     "C-ACT": {"repo": "ankurcw/wmta_C-ACT_act_r2", "rings": True, "rename": {}},
     # deviation 15: arm C's trained policy, with the two points from a small VLM on the model server
     "C-Q": {"repo": "ankurcw/wmta_C_smolvla_r2", "rings": True, "rename": SMOLVLA_RENAME, "pointer": "qwen3vl-2b"},
+    # Study 3 (PREREG_STUDY3.md): the two missing cells of trained-with-rings x used-with-rings
+    # B-R: B's policy (trained without rings) shown C-Q's frozen Study 2 rings (layouts/study3_marks.json)
+    "B-R": {"repo": "ankurcw/wmta_B_smolvla_r2", "rings": True, "rename": SMOLVLA_RENAME, "saved_marks": "layouts/study3_marks.json"},
+    # C-0: C's policy (trained with rings) shown no rings
+    "C-0": {"repo": "ankurcw/wmta_C_smolvla_r2", "rings": False, "rename": SMOLVLA_RENAME},
 }
 LIFT_JOINTS = ["shoulder_lift.pos", "elbow_flex.pos", "wrist_flex.pos"]
 RETURN_SPEED = 40.0  # deg/s
@@ -539,6 +544,15 @@ def wrap(text, width):
     return lines + [line]
 
 
+def saved_marks(path, layout_id):
+    """Study 3, arm B-R: the frozen rings for this layout (raises M.NoMarks if there are none)."""
+    m = json.load(open(REPO / path))["marks"].get(layout_id)
+    if not m:
+        raise M.NoMarks(f"no saved marks for {layout_id} in {path}")
+    return {"grasp": m["grasp"], "release": m["release"], "attempts": 0, "latency_s": 0.0,
+            "model": f"saved: {m['model']} from {m['from_trial']}"}
+
+
 def run(win, robot, pol, L, head, features, api, folder, state, opts):
     """One trial. Returns a dict for the results row (without the score)."""
     pol.reset()
@@ -552,11 +566,15 @@ def run(win, robot, pol, L, head, features, api, folder, state, opts):
     marks = None
     cv2.imwrite(str(folder / "frame0.jpg"), cv2.cvtColor(frame0, cv2.COLOR_RGB2BGR))
     if pol.cfg["rings"]:
-        small = pol.cfg.get("pointer")
-        win.show(frame0, win.panel(head, f"Asking {small or 'Claude'} for marks...",
-                                   footer="(1 attempt)" if small else "(up to 3 attempts)"), 1)
+        small, saved = pol.cfg.get("pointer"), pol.cfg.get("saved_marks")
+        if not saved:
+            win.show(frame0, win.panel(head, f"Asking {small or 'Claude'} for marks...",
+                                       footer="(1 attempt)" if small else "(up to 3 attempts)"), 1)
         try:
-            marks = pol.point(frame0, L["instruction"]) if small else M.get_marks(frame0, L["instruction"], api)
+            if saved:
+                marks = saved_marks(saved, L["layout_id"])
+            else:
+                marks = pol.point(frame0, L["instruction"]) if small else M.get_marks(frame0, L["instruction"], api)
         except M.NoMarks as e:
             info.update(ended_by="no_marks", duration_s=round(time.time() - t0, 1), note=str(e)[:300])
             return info, start, frame0
@@ -710,13 +728,14 @@ def append(row):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arms", required=True, help="comma-separated: B, C, C-ACT, C-Q (C-Q needs --server)")
+    ap.add_argument("--arms", required=True, help="comma-separated: B, C, C-ACT, C-Q, B-R, C-0 (C-Q needs --server)")
     ap.add_argument("--checkpoint", required=True, help="training step for every arm (20000), or per arm (B=20000,C-ACT=30000)")
     ap.add_argument("--server", help="host[:port] of scripts/policy_server.py; every arm's model then runs there")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--smoke", action="store_true", help="the 5 smoke layouts (layouts/smoke.json, set 'smoke'; retired ones are skipped)")
     g.add_argument("--eval", action="store_true", help="the 30 evaluation layouts, scored")
     g.add_argument("--study2", action="store_true", help="Study 2's layouts (layouts/study2.json), scored as kind 'study2'")
+    g.add_argument("--study3", action="store_true", help="Study 2's layouts again, arms B-R and C-0, scored as kind 'study3'")
     g.add_argument("--layouts", help="comma-separated layout ids (kind 'dev': not part of any result)")
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
     ap.add_argument("--scale", type=float, default=1.4, help="window size")
@@ -745,11 +764,15 @@ def main():
             kind, layouts = "scored", [L for L in main_layouts["layouts"] if L["set"] == "eval"]
         elif args.study2:
             kind, layouts = "study2", [L for L in json.load(open("layouts/study2.json"))["layouts"] if L["set"] == "study2"]
+        elif args.study3:  # same layouts and order; B-R takes B's place in Study 2's arm_order, C-0 takes C-Q's
+            kind = "study3"
+            layouts = [dict(L, arm_order=[{"B": "B-R", "C-Q": "C-0"}[a] for a in L["arm_order"]])
+                       for L in json.load(open("layouts/study2.json"))["layouts"] if L["set"] == "study2"]
         else:
             kind, layouts = "dev", [every[x.strip()] for x in args.layouts.split(",")]
     # arms added after the preregistration (C-Q) are not in a layout's arm_order: they run after the others
     plan = [(L, a) for L in layouts for a in ((L["arm_order"] + [x for x in arms if x not in L["arm_order"]])
-                                              if (args.eval or args.study2) else arms) if a in arms]
+                                              if (args.eval or args.study2 or args.study3) else arms) if a in arms]
     have = {(r["layout_id"], r["arm"]) for r in done_trials()
             if r["kind"] == kind and r["checkpoint"] == str(steps[r["arm"]] if r["arm"] in steps else "") and r["void"] != "True"
             and r.get("model_repo") == ARMS.get(r["arm"], {}).get("repo")}  # rows of the first models (no model_repo) never count
@@ -761,7 +784,8 @@ def main():
     robot = connect_robot(args)  # not connected yet: the features only need its configuration
     features = dataset_features(robot)
     policies = {a: Policy(a, steps[a], args.device, features, args.server) for a in arms}
-    api = M.client() if any(ARMS[a]["rings"] and not ARMS[a].get("pointer") for a in arms) else None
+    api = M.client() if any(ARMS[a]["rings"] and not ARMS[a].get("pointer") and not ARMS[a].get("saved_marks")
+                            for a in arms) else None
     robot.connect()
     _, _, o_proc = make_default_processors()
     print("moving the arm to the start pose (calib/start_pose_demos.json)...")

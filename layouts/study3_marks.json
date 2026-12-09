@@ -1,0 +1,368 @@
+{
+ "meta": {
+  "source": "results/trials.csv, kind study2, arm C-Q, scored trials",
+  "note": "frozen for Study 3; G1-10 keeps Qwen's wrong grasp point, as C-Q saw it"
+ },
+ "marks": {
+  "G2-10": {
+   "grasp": [
+    391.7,
+    266.9
+   ],
+   "release": [
+    517.8,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-10_ck14k_1"
+  },
+  "G2-03": {
+   "grasp": [
+    388.5,
+    240.0
+   ],
+   "release": [
+    254.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-03_ck14k_1"
+  },
+  "G1-12": {
+   "grasp": [
+    388.5,
+    264.0
+   ],
+   "release": [
+    521.6,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-12_ck14k_1"
+  },
+  "G2-04": {
+   "grasp": [
+    309.8,
+    269.3
+   ],
+   "release": [
+    521.6,
+    249.6
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-04_ck14k_1"
+  },
+  "G2-14": {
+   "grasp": [
+    388.5,
+    258.2
+   ],
+   "release": [
+    517.8,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-14_ck14k_2"
+  },
+  "G2-05": {
+   "grasp": [
+    332.8,
+    266.9
+   ],
+   "release": [
+    254.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-05_ck14k_1"
+  },
+  "G1-05": {
+   "grasp": [
+    416.6,
+    240.0
+   ],
+   "release": [
+    512.6,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-05_ck14k_1"
+  },
+  "G1-13": {
+   "grasp": [
+    359.0,
+    249.6
+   ],
+   "release": [
+    512.6,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-13_ck14k_1"
+  },
+  "G1-11": {
+   "grasp": [
+    320.0,
+    316.8
+   ],
+   "release": [
+    254.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-11_ck14k_1"
+  },
+  "G2-09": {
+   "grasp": [
+    361.6,
+    263.0
+   ],
+   "release": [
+    254.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-09_ck14k_1"
+  },
+  "G2-13": {
+   "grasp": [
+    309.8,
+    249.6
+   ],
+   "release": [
+    254.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-13_ck14k_1"
+  },
+  "G1-01": {
+   "grasp": [
+    426.2,
+    277.9
+   ],
+   "release": [
+    254.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-01_ck14k_1"
+  },
+  "G1-15": {
+   "grasp": [
+    434.6,
+    249.6
+   ],
+   "release": [
+    512.6,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-15_ck14k_1"
+  },
+  "G2-07": {
+   "grasp": [
+    357.8,
+    292.3
+   ],
+   "release": [
+    254.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-07_ck14k_1"
+  },
+  "G1-04": {
+   "grasp": [
+    379.5,
+    272.6
+   ],
+   "release": [
+    512.6,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-04_ck14k_1"
+  },
+  "G1-07": {
+   "grasp": [
+    370.6,
+    240.0
+   ],
+   "release": [
+    512.6,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-07_ck14k_1"
+  },
+  "G2-02": {
+   "grasp": [
+    440.3,
+    249.6
+   ],
+   "release": [
+    512.6,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-02_ck14k_1"
+  },
+  "G2-12": {
+   "grasp": [
+    330.9,
+    297.1
+   ],
+   "release": [
+    512.6,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-12_ck14k_1"
+  },
+  "G1-14": {
+   "grasp": [
+    422.4,
+    240.0
+   ],
+   "release": [
+    254.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-14_ck14k_2"
+  },
+  "G1-03": {
+   "grasp": [
+    336.0,
+    258.2
+   ],
+   "release": [
+    254.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-03_ck14k_1"
+  },
+  "G2-08": {
+   "grasp": [
+    346.2,
+    245.8
+   ],
+   "release": [
+    512.6,
+    249.6
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-08_ck14k_1"
+  },
+  "G1-08": {
+   "grasp": [
+    321.9,
+    263.0
+   ],
+   "release": [
+    254.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-08_ck14k_1"
+  },
+  "G1-09": {
+   "grasp": [
+    436.5,
+    287.5
+   ],
+   "release": [
+    247.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-09_ck14k_1"
+  },
+  "G1-06": {
+   "grasp": [
+    359.0,
+    289.9
+   ],
+   "release": [
+    247.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-06_ck14k_1"
+  },
+  "G2-15": {
+   "grasp": [
+    440.3,
+    297.1
+   ],
+   "release": [
+    247.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-15_ck14k_1"
+  },
+  "G1-02": {
+   "grasp": [
+    430.1,
+    232.3
+   ],
+   "release": [
+    512.6,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-02_ck14k_1"
+  },
+  "G1-10": {
+   "grasp": [
+    247.7,
+    315.8
+   ],
+   "release": [
+    517.8,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G1-10_ck14k_2"
+  },
+  "G2-06": {
+   "grasp": [
+    408.3,
+    263.0
+   ],
+   "release": [
+    517.8,
+    258.2
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-06_ck14k_1"
+  },
+  "G2-01": {
+   "grasp": [
+    346.2,
+    266.9
+   ],
+   "release": [
+    247.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-01_ck14k_1"
+  },
+  "G2-11": {
+   "grasp": [
+    399.4,
+    237.1
+   ],
+   "release": [
+    247.7,
+    315.8
+   ],
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "from_trial": "study2_C-Q_G2-11_ck14k_1"
+  }
+ }
+}
