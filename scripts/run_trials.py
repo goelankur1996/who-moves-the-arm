@@ -101,6 +101,10 @@ ARMS = {
     "B-R": {"repo": "ankurcw/wmta_B_smolvla_r2", "rings": True, "rename": SMOLVLA_RENAME, "saved_marks": "layouts/study3_marks.json"},
     # C-0: C's policy (trained with rings) shown no rings
     "C-0": {"repo": "ankurcw/wmta_C_smolvla_r2", "rings": False, "rename": SMOLVLA_RENAME},
+    # exploratory check after Study 3 (kind 'dev', counts for nothing): B's policy with only the magenta
+    # object ring from the same frozen marks, no container ring
+    "B-R1": {"repo": "ankurcw/wmta_B_smolvla_r2", "rings": True, "rename": SMOLVLA_RENAME,
+             "saved_marks": "layouts/study3_marks.json", "only": "grasp"},
 }
 LIFT_JOINTS = ["shoulder_lift.pos", "elbow_flex.pos", "wrist_flex.pos"]
 RETURN_SPEED = 40.0  # deg/s
@@ -544,6 +548,16 @@ def wrap(text, width):
     return lines + [line]
 
 
+def draw_rings(cfg, rgb, marks):
+    """The arm's rings on a copy of the frame: both, as in training, or only the object ring ("only": "grasp")."""
+    if cfg.get("only") == "grasp":
+        out = np.ascontiguousarray(rgb).copy()
+        gu, gv = (int(round(x)) for x in marks["grasp"])
+        cv2.circle(out, (gu, gv), M.GRASP_RADIUS, M.GRASP_RGB, M.THICKNESS, M.LINE_TYPE)
+        return out
+    return M.draw(rgb, marks)
+
+
 def saved_marks(path, layout_id):
     """Study 3, arm B-R: the frozen rings for this layout (raises M.NoMarks if there are none)."""
     m = json.load(open(REPO / path))["marks"].get(layout_id)
@@ -580,7 +594,7 @@ def run(win, robot, pol, L, head, features, api, folder, state, opts):
             return info, start, frame0
         info.update(marks_grasp=marks["grasp"], marks_release=marks["release"],
                     marks_attempts=marks["attempts"], marks_latency_s=marks["latency_s"], marks_model=marks["model"])
-        cv2.imwrite(str(folder / "frame0_marked.jpg"), cv2.cvtColor(M.draw(frame0, marks), cv2.COLOR_RGB2BGR))
+        cv2.imwrite(str(folder / "frame0_marked.jpg"), cv2.cvtColor(draw_rings(pol.cfg, frame0, marks), cv2.COLOR_RGB2BGR))
     _, _, o_proc = make_default_processors()
     video, log = (VideoWriter(folder) if opts.video else None), open(folder / "steps.jsonl", "w")
     late, ticks, stall_ticks, ended_by, view = 0, 0, 0, "time", frame0
@@ -590,7 +604,7 @@ def run(win, robot, pol, L, head, features, api, folder, state, opts):
             tick = time.perf_counter()
             obs = observe(robot)
             if marks:
-                obs["scene"] = M.draw(obs["scene"], marks)
+                obs["scene"] = draw_rings(pol.cfg, obs["scene"], marks)
             if pol.wants_frame():
                 pol.give_frame(build_dataset_frame(features, o_proc(obs), prefix=OBS_STR),
                                L["instruction"], robot.name)
@@ -728,7 +742,7 @@ def append(row):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arms", required=True, help="comma-separated: B, C, C-ACT, C-Q, B-R, C-0 (C-Q needs --server)")
+    ap.add_argument("--arms", required=True, help="comma-separated: B, C, C-ACT, C-Q, B-R, C-0, B-R1 (C-Q needs --server)")
     ap.add_argument("--checkpoint", required=True, help="training step for every arm (20000), or per arm (B=20000,C-ACT=30000)")
     ap.add_argument("--server", help="host[:port] of scripts/policy_server.py; every arm's model then runs there")
     g = ap.add_mutually_exclusive_group(required=True)
