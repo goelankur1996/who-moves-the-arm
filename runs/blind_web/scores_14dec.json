@@ -1,0 +1,842 @@
+{
+ "003db2": {
+  "first": "asked",
+  "progress": 3,
+  "reason": "released_outside",
+  "note": "",
+  "flag": false
+ },
+ "0294c1": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "067f3c": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "0815cb": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "08444d": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "09da4a": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "0bb49b": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "10dfc3": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "11b61d": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "175666": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "1905a2": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "1926a9": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "It actually went for another object. However, since the asked object was in the way the finger tip first touched that and pushed it out of the way. So, it accidently went for the correct object. [first choice corrected 14 Dec from asked, by the first-object rule: it went for the orange cube and brushed the blue B on the way]",
+  "flag": false
+ },
+ "2304b1": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "239967": {
+  "first": "other",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "259d83": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "25d5d9": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "2661ba": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "26d60c": {
+  "first": "asked",
+  "progress": 2,
+  "reason": "dropped",
+  "note": "Grasped the C incorrectly. Then dropped it closer to the base. Then kept trying to pick it up again from the original place where C was at.",
+  "flag": false
+ },
+ "279437": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "2a7696": {
+  "first": "other",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "2ab50b": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "2ef465": {
+  "first": "other",
+  "progress": 4,
+  "reason": "",
+  "note": "First tried to grasp incorrect object.",
+  "flag": false
+ },
+ "2fc28c": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "31fb97": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "337a12": {
+  "first": "other",
+  "progress": 0,
+  "reason": "missed",
+  "note": "",
+  "flag": false
+ },
+ "33fd91": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "34fc2c": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "3767a0": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "3b3e5a": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "3fd008": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "41e7d5": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "42d27f": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "440ccf": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "45cc54": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "46bc6d": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "48a837": {
+  "first": "asked",
+  "progress": 3,
+  "reason": "rim",
+  "note": "",
+  "flag": false
+ },
+ "4b3c01": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "4e8d6c": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "4ec3d4": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "Once the grasp failed with the correct object it picked up the incorrect object and put it into the tumbler.",
+  "flag": false
+ },
+ "4f235a": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "50353f": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "52c8a2": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "548828": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "5a88f9": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "5d2321": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "5e9a28": {
+  "first": "other",
+  "progress": 2,
+  "reason": "dropped",
+  "note": "",
+  "flag": false
+ },
+ "63aaec": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "64dc7f": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "6d117f": {
+  "first": "asked",
+  "progress": 3,
+  "reason": "released_outside",
+  "note": "",
+  "flag": false
+ },
+ "6f485b": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "717685": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "72107a": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "729c7a": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "738da3": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "73f295": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "74b3f0": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "775a73": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "79dc5e": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "7ba350": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "7f1d57": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "7f3da3": {
+  "first": "none",
+  "progress": 0,
+  "reason": "froze",
+  "note": "",
+  "flag": false
+ },
+ "807c55": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "89293e": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "8a48be": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "8a5703": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "8de7cf": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "91ef91": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "92497b": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "98037b": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "988162": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "9a9bd3": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "9b0897": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "9b1a01": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "9deb8e": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "9df47f": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "9e5654": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "a2e83d": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "a3c067": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "a8a787": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "a90800": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "a9c211": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "aafca3": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "ab2192": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "adf301": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "ae493d": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "af20df": {
+  "first": "asked",
+  "progress": 3,
+  "reason": "released_outside",
+  "note": "",
+  "flag": false
+ },
+ "b1fa04": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "b5630d": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "bbf3e8": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "bd0da9": {
+  "first": "none",
+  "progress": 0,
+  "reason": "froze",
+  "note": "",
+  "flag": false
+ },
+ "bd42ae": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "be0408": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "c16c57": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "c4ebe7": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "c605d7": {
+  "first": "none",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "Accidentally reached for the correct object while trying to reach for the empty space between the two object. Spent most of the time wandering at home pose. [first choice corrected 14 Dec from asked: it reached for empty table, which is not a choice]",
+  "flag": false
+ },
+ "cbc7e3": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "cecd52": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "Love how it dropped and recovered twice.",
+  "flag": false
+ },
+ "cf3531": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "d03d4b": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "d1a8fb": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "d49ca3": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "dcf4e4": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "ddcfc5": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "The obejct slipped away.",
+  "flag": false
+ },
+ "dfc8ac": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "e0123a": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "The finger was getting sticky so needed assistance dropping the object when opening over the container. I provided that assistance. Negligible though.",
+  "flag": false
+ },
+ "e1943c": {
+  "first": "asked",
+  "progress": 1,
+  "reason": "grasp",
+  "note": "",
+  "flag": false
+ },
+ "e1b2f2": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "e38faa": {
+  "first": "asked",
+  "progress": 2,
+  "reason": "dropped",
+  "note": "",
+  "flag": false
+ },
+ "e48a99": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "e5fffc": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "e9ceaa": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "ed7efd": {
+  "first": "asked",
+  "progress": 3,
+  "reason": "released_outside",
+  "note": "",
+  "flag": false
+ },
+ "f3abef": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "f5f3b8": {
+  "first": "other",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "f74d47": {
+  "first": "other",
+  "progress": 0,
+  "reason": "wrong_piece",
+  "note": "",
+  "flag": false
+ },
+ "f79dce": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "f953fc": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "f997b6": {
+  "first": "asked",
+  "progress": 4,
+  "reason": "",
+  "note": "",
+  "flag": false
+ },
+ "fdff73": {
+  "first": "asked",
+  "progress": 0,
+  "reason": "missed",
+  "note": "",
+  "flag": false
+ },
+ "ff5707": {
+  "first": "asked",
+  "progress": 3,
+  "reason": "released_outside",
+  "note": "",
+  "flag": false
+ }
+}
